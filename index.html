@@ -27,6 +27,12 @@
   .card .go .material-icons-outlined { font-family: 'Material Icons Outlined'; font-size: 16px; }
   .pod { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-secondary); margin: 0 0 14px; }
   .grid + .pod { margin-top: 36px; }
+  .collection { display: flex; align-items: center; gap: 16px; background: #fff; border: 2px solid var(--primary); border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; text-decoration: none; color: inherit; }
+  .collection:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+  .collection .material-icons-outlined { font-family: 'Material Icons Outlined'; font-size: 28px; color: #157F84; }
+  .collection strong { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 17px; }
+  .collection .sub { font-size: 13px; color: var(--text-secondary); }
+  .collection .arrow { margin-left: auto; font-size: 22px; }
   footer { text-align: center; color: var(--text-secondary); font-size: 13px; padding-bottom: 40px; }
 </style>
 </head>
@@ -38,6 +44,11 @@
     </div>
   </header>
   <main>
+    <a class="collection" href="surveys/">
+      <span class="material-icons-outlined" aria-hidden="true">fact_check</span>
+      <span><strong>Surveys &amp; Checklists</strong><br><span class="sub">Table of contents for every survey and checklist prototype</span></span>
+      <span class="material-icons-outlined arrow" aria-hidden="true">arrow_forward</span>
+    </a>
     <h3 class="pod">FIFI</h3>
     <div class="grid">
       <a class="card" href="fifi/cmms-duplicate/">

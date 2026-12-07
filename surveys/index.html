@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surveys &amp; Checklists</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+<style>
+  :root { --navy: #073B56; --primary: #21B8BF; --primary-dark: #157F84; --primary-50: #E3F5F6; --text: #343434; --text-secondary: #5F6B72; --line: #E1E9ED; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Open Sans', sans-serif; background: #F4F6F6; color: var(--text); }
+  header { background: var(--navy); color: #fff; padding: 40px 24px 36px; }
+  .inner { max-width: 960px; margin: 0 auto; }
+  .back { display: inline-flex; align-items: center; gap: 4px; color: #BFD3DC; text-decoration: none; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+  .back:hover { color: #fff; }
+  .mi { font-family: 'Material Icons Outlined'; font-weight: normal; font-style: normal; line-height: 1; display: inline-block; }
+  .back .mi { font-size: 16px; }
+  header h1 { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 28px; }
+  header p { margin-top: 6px; opacity: 0.85; font-size: 15px; }
+  main { padding: 28px 24px 48px; }
+  .toc { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 18px 24px; margin-bottom: 28px; }
+  .toc h2 { font-family: 'Roboto', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { padding: 3px 0; font-size: 15px; }
+  .toc a { color: var(--primary-dark); text-decoration: none; font-weight: 600; }
+  .toc a:hover { text-decoration: underline; }
+  .toc .who { color: var(--text-secondary); font-size: 13px; }
+  section.entry { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 24px; margin-bottom: 20px; scroll-margin-top: 16px; }
+  .entry-head { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .entry-icon { font-size: 26px; color: var(--primary-dark); background: var(--primary-50); width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .entry-title { flex: 1 1 280px; min-width: 0; }
+  .pod { font-family: 'Roboto', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-secondary); }
+  .entry h3 { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 20px; margin-top: 2px; }
+  .entry .desc { margin-top: 6px; font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+  .open { display: inline-flex; align-items: center; gap: 6px; background: var(--primary-dark); color: #fff; text-decoration: none; font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: .3px; padding: 0 16px; min-height: 44px; border-radius: 4px; white-space: nowrap; }
+  .open:hover { background: #0F6468; }
+  .open .mi { font-size: 18px; }
+  .screens { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .screens h4 { font-family: 'Roboto', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .6px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; }
+  .screens ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 20px; }
+  .screens li { font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  .screens li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); flex-shrink: 0; transform: translateY(-2px); }
+  footer { text-align: center; color: var(--text-secondary); font-size: 13px; padding-bottom: 40px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <a class="back" href="../"><span class="mi" aria-hidden="true">arrow_back</span> All Fexa mockups</a>
+      <h1>Surveys &amp; Checklists</h1>
+      <p>Every survey and checklist prototype in one place. Each link opens the live page.</p>
+    </div>
+  </header>
+  <main class="inner">
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#technician">Surveys - Technician CMMS</a> <span class="who">· technician, desktop work order</span></li>
+        <li><a href="#templates">Survey Template — Base</a> <span class="who">· admin, survey setup and results</span></li>
+      </ol>
+    </nav>
+
+    <section class="entry" id="technician">
+      <div class="entry-head">
+        <span class="mi entry-icon" aria-hidden="true">checklist</span>
+        <div class="entry-title">
+          <div class="pod">FIFI</div>
+          <h3>Surveys - Technician CMMS</h3>
+          <p class="desc">Desktop work order: save a visit, then complete the required surveys (pass/fail checklist, store feedback) before checking out.</p>
+        </div>
+        <a class="open" href="../fifi/cmms-checklist-desktop/">Open live page <span class="mi" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div class="screens">
+        <h4>Screens on this page</h4>
+        <ul>
+          <li>Desktop work order (full flow)</li>
+          <li>Visit panel</li>
+          <li>Survey list</li>
+          <li>Survey questions</li>
+          <li>Survey submitted</li>
+          <li>Checklist due after saving a visit</li>
+          <li>Checkout reminder</li>
+          <li>Work order on hold</li>
+          <li>Store Feedback</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="entry" id="templates">
+      <div class="entry-head">
+        <span class="mi entry-icon" aria-hidden="true">assignment</span>
+        <div class="entry-title">
+          <div class="pod">AZUL</div>
+          <h3>Survey Template — Base</h3>
+          <p class="desc">Admin side: building survey templates, question types, sending rules, and reading the results.</p>
+        </div>
+        <a class="open" href="../azul/survey-template-base/">Open live page <span class="mi" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div class="screens">
+        <h4>Screens on this page</h4>
+        <ul>
+          <li>Survey Template — redesign</li>
+          <li>Survey results dashboard — Work Satisfaction</li>
+          <li>New survey question — Pass or Fail</li>
+          <li>New sending rule — Work Satisfaction</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer>Fexa</footer>
+</body>
+</html>
