@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZUL-382 · Show which questions create a work order</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: 'Open Sans', sans-serif; background: #F4F6F6; color: #343434; display: flex; flex-direction: column; }
+  .mi { font-family: 'Material Icons Outlined'; font-weight: normal; font-style: normal; line-height: 1; display: inline-block; }
+  header { background: #073B56; color: #fff; padding: 12px 20px 0; flex-shrink: 0; }
+  .top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .back { display: inline-flex; align-items: center; gap: 4px; color: #BFD3DC; text-decoration: none; font-size: 13px; font-weight: 600; }
+  .back:hover { color: #fff; } .back .mi { font-size: 16px; }
+  .key { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 13px; background: rgba(255,255,255,0.14); padding: 4px 8px; border-radius: 5px; }
+  h1 { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 19px; }
+  .chip { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px; white-space: nowrap; }
+  .chip.full { background: #EDF7EE; color: #2E7D32; } .chip.partial { background: #FFF4E0; color: #9A5B00; }
+  .jira { margin-left: auto; color: #8FD3E8; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+  .jira:hover { color: #fff; } .jira .mi { font-size: 16px; }
+  .tabs { display: flex; gap: 4px; margin-top: 12px; flex-wrap: wrap; }
+  .tabs button { font-family: 'Roboto', sans-serif; font-size: 14px; font-weight: 500; color: #BFD3DC; background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 8px 12px 9px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: #fff; border-bottom-color: #89C826; }
+  .tabs.single button { cursor: default; }
+  .hint { background: #E3F5F6; color: #0F5C60; font-size: 13px; padding: 9px 20px; display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+  .hint .mi { font-size: 18px; }
+  iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="back" href="../"><span class="mi" aria-hidden="true">arrow_back</span> AZUL tickets</a>
+      <span class="key">AZUL-382</span>
+      <h1>Show which questions create a work order</h1>
+      <span class="chip full">Full design</span>
+      <a class="jira" href="https://facilitiesexchange.atlassian.net/browse/AZUL-382" target="_blank" rel="noopener">Open in Jira <span class="mi" aria-hidden="true">open_in_new</span></a>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Screens"><button type="button" role="tab" data-i="0">New question: Pass or Fail</button><button type="button" role="tab" data-i="1">Survey template</button></div>
+  </header>
+  <div class="hint"><span class="mi" aria-hidden="true">touch_app</span><span id="hint"></span></div>
+  <iframe id="frame" title="Prototype"></iframe>
+<script>
+  var S = [{"name": "New question: Pass or Fail", "file": "QuestionForm", "hint": "Turn on \"Create a work order when it fails\" to pick the work order class."}, {"name": "Survey template", "file": "Redesign", "hint": "Go to the Questions step and click Add question."}];
+  var tabs = document.querySelectorAll('.tabs button');
+  function show(i) {
+    tabs.forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    document.getElementById('hint').textContent = S[i].hint;
+    document.getElementById('frame').src = '../../prototypes/' + S[i].file + '.dc.html';
+    document.getElementById('frame').title = S[i].name;
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  tabs.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+  var start = parseInt((location.hash || '#1').slice(1), 10) - 1;
+  show(start >= 0 && start < S.length ? start : 0);
+</script>
+</body>
+</html>

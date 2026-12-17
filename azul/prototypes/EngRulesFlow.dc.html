@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sending rules, engineering v1 prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,select,input,textarea{font-family:inherit}
+.lb{font-size:12px;color:#5F5F5F}
+.fld{display:flex;flex-direction:column;gap:6px}
+.ul{height:34px;border:0;border-bottom:1px solid #A8B0B5;border-radius:0;background:transparent;font-size:14px;color:#111111;padding:0;outline-offset:2px}
+.hint{font-size:12px;line-height:17px;color:#5F5F5F}
+.cond{border:1px solid #E2E2E2;border-radius:4px;background:#FAFBFC;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ci{display:flex;gap:8px;font-size:13px;color:#343434;line-height:18px}
+.ci:before{content:"";width:6px;height:6px;margin-top:6px;border-radius:50%;background:#5A7F93;flex-shrink:0}
+.flat{height:34px;padding:0 12px;border:0;border-radius:2px;background:transparent;text-transform:uppercase;font-size:13px;font-weight:500;color:#343434;cursor:pointer}
+.tealbtn{height:36px;padding:0 16px;border:0;border-radius:2px;background:#21B8BF;color:#FFFFFF;font-size:14px;font-weight:600;text-transform:uppercase;cursor:pointer}
+.redbtn{height:36px;padding:0 16px;border:0;border-radius:2px;background:#F44336;color:#FFFFFF;font-size:14px;font-weight:600;text-transform:uppercase;cursor:pointer}
+.ib{width:32px;height:32px;border:0;background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:11px;background:#EFF3F5;border:1px solid #C9D6DD;color:#37474F;font-size:12px;font-weight:500;white-space:nowrap}
+.navi{height:44px;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;gap:16px;color:#FFFFFF;font-size:15px;border:0;width:100%;text-align:left;cursor:pointer}
+.sub{width:100%;min-height:48px;box-sizing:border-box;padding:8px 14px;border:0;text-align:left;display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.th{display:flex;height:40px;background:#F6F6F6;border-top:1px solid #E2E2E2;border-bottom:1px solid #E2E2E2;color:rgba(17,17,17,0.54);font-size:13px}
+.th>div,.tr>div{box-sizing:border-box;padding:0 12px;display:flex;align-items:center}
+.th>div{border-right:1px solid #E3E3E3}
+.tr{display:flex;min-height:46px;border-bottom:1px solid #E2E2E2;font-size:13px;color:#111111}
+.sel{height:32px;border:0;border-bottom:1px solid #A8B0B5;border-radius:0;background:transparent;font-size:13px;color:#111111;padding:0}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; min-width: 1280px; height: 1000px; overflow: hidden; display: flex; background: #FFFFFF; font-family: Roboto, Arial, sans-serif; font-size: 13px; color: #111111;">
+
+  <nav aria-label="Main" style="width: 240px; flex-shrink: 0; background: #073B56; color: #FFFFFF; display: flex; flex-direction: column;">
+    <div style="height: 66px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 6px; font-size: 22px;"><span style="font-weight: 600;">Fexa</span><span style="color: #8FD3E8;">CMMS</span></div>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+      <button type="button" class="navi" onClick="{{n.go}}" aria-current="{{n.cur}}" style="background: {{n.bg}}; box-shadow: {{n.stripe}};"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg><span style="flex: 1;">{{n.label}}</span><sc-if value="{{n.hasSub}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 10 10" fill="#FFFFFF" aria-hidden="true"><path d="M0 2l5 6 5-6z"></path></svg></sc-if></button>
+      <sc-if value="{{n.hasSub}}" hint-placeholder-val="{{ false }}">
+        <div role="group" aria-label="{{n.label}}" style="background: #052D42; padding: 4px 0;">
+          <sc-for list="{{n.subs}}" as="sb" hint-placeholder-count="2">
+            <button type="button" onClick="{{sb.go}}" aria-current="{{sb.cur}}" style="width: 100%; height: 38px; box-sizing: border-box; padding: 0 16px 0 52px; border: 0; text-align: left; font-size: 14px; color: {{sb.c}}; font-weight: {{sb.w}}; background: {{sb.bg}}; cursor: pointer;">{{sb.label}}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </sc-for>
+  </nav>
+
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+    <div style="height: 62px; flex-shrink: 0; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); position: relative; z-index: 1;">
+      <div style="width: 420px; height: 36px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,0.3); color: #757575;">Search...</div>
+      <div style="flex: 1;"></div>
+      <div style="width: 36px; height: 36px; border-radius: 50%; background: #F5E10B; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #3A3300;">FS</div><span>FEXA Support</span>
+    </div>
+
+    <div style="height: 52px; flex-shrink: 0; background: #E1E9ED; display: flex; align-items: flex-end; margin-top: 4px;">
+      <button type="button" onClick="{{goList}}" style="height: 48px; padding: 0 22px; border: 0; background: transparent; font-size: 14px; cursor: pointer;">Survey Templates</button>
+      <sc-if value="{{isAdmin}}" hint-placeholder-val="{{ false }}"><div style="height: 52px; box-sizing: border-box; padding: 0 22px; background: #F6F6F6; border-top: 4px solid #89C826; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; box-shadow: 0 1px 5px rgba(0,0,0,0.3);">Sending Events</div></sc-if>
+      <sc-if value="{{adminTabIdle}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{goAdmin}}" style="height: 48px; padding: 0 22px; border: 0; background: transparent; font-size: 14px; cursor: pointer;">Sending Events</button></sc-if>
+      <sc-if value="{{isTpl}}" hint-placeholder-val="{{ true }}"><div style="height: 52px; box-sizing: border-box; padding: 0 22px; background: #F6F6F6; border-top: 4px solid #89C826; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; box-shadow: 0 1px 5px rgba(0,0,0,0.3);">{{tplName}}</div></sc-if>
+      <sc-if value="{{isAdmin}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{goTpl}}" style="height: 48px; padding: 0 22px; border: 0; background: transparent; font-size: 14px; cursor: pointer;">{{tplName}}</button></sc-if>
+    </div>
+    <!-- TEMPLATE VIEW -->
+    <sc-if value="{{isTpl}}" hint-placeholder-val="{{ true }}">
+      <div style="padding: 14px 20px 8px; display: flex; align-items: center; gap: 12px; background: #F6F6F6;">
+        <h1 style="margin: 0; font-size: 22px; font-weight: 500;">{{tplName}}</h1>
+        <span style="height: 26px; padding: 0 10px; border-radius: 5px; background: #2E7D32; color: #FFFFFF; font-size: 13px; display: flex; align-items: center;">Active</span>
+        <label style="display: flex; align-items: center; gap: 8px; margin-left: 8px; padding: 4px 10px; background: #FFF6E5; border: 1px dashed #F5A623; font-size: 13px; color: #4A3200;">Survey subject (prototype switch)<select value="{{subject}}" onChange="{{setSubj}}" style="height: 26px; border: 0; border-bottom: 1px solid #A8B0B5; background: transparent; font-size: 13px;"><sc-for list="{{subjOpts}}" as="so" hint-placeholder-count="5"><option value="{{so}}">{{so}}</option></sc-for></select></label>
+      </div>
+      <div style="flex: 1; min-height: 0; display: flex; gap: 16px; padding: 8px 20px 20px; background: #F6F6F6;">
+        <nav aria-label="Survey setup" style="width: 178px; flex-shrink: 0; align-self: flex-start; background: #E1E9ED; box-shadow: 0 1px 3px rgba(0,0,0,0.2);">
+          <sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+            <div class="sub" style="background: {{st.bg}}; box-shadow: {{st.sh}};"><span style="font-size: 14px; font-weight: {{st.w}}; color: {{st.c}};">{{st.label}}</span><span style="font-size: 12px; color: {{st.sc}};">{{st.sub}}</span></div>
+          </sc-for>
+        </nav>
+        <div style="flex: 1; min-width: 0; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2); padding: 18px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto;">
+          <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; color: rgba(0,0,0,0.54);">Sending rules</span><span class="hint">Decide when this survey goes out on its own.</span></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div style="border: 1px solid #E2E2E2; border-radius: 4px; padding: 14px; display: flex; flex-direction: column; gap: 4px; color: #8A919C;"><span style="font-size: 14px; font-weight: 500;">On a schedule</span><span style="font-size: 12px;">Not changed in v1. Not part of this prototype.</span></div>
+            <button type="button" onClick="{{newRule}}" style="border: 1px solid #21B8BF; border-radius: 4px; padding: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 4px; text-align: left; cursor: pointer;"><span style="font-size: 14px; font-weight: 500; color: #111111;">On an event</span><span style="font-size: 12px; color: #5F5F5F;">Send when one of the {{subjLower}} sending events happens.</span></button>
+          </div>
+          <div style="display: flex; flex-direction: column;">
+            <sc-for list="{{ruleRows}}" as="r" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid #EEF1F2; background: {{r.bg}};">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A7F93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
+                  <span style="font-size: 14px; font-weight: 500;">{{r.name}}</span>
+                  <span style="font-size: 12px; color: #5F5F5F;">{{r.summary}}</span>
+                </div>
+                <sc-if value="{{r.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="badge">{{r.badge}}</span></sc-if>
+                <button type="button" class="ib" aria-label="Edit {{r.name}}" onClick="{{r.edit}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F5F5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button>
+                <button type="button" class="ib" aria-label="Delete {{r.name}}" onClick="{{r.del}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F5F5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
+              </div>
+            </sc-for>
+            <sc-if value="{{noRules}}" hint-placeholder-val="{{ false }}"><span style="padding: 16px 4px; font-style: italic; color: #8A919C;">No sending rules yet</span></sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ADMIN VIEW -->
+    <sc-if value="{{isAdmin}}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 12px 20px; display: flex; align-items: center; gap: 12px;">
+        <span style="flex: 1; font-size: 13px; color: #5F5F5F;">The events people pick when they set up a sending rule, for each subject. Changes apply to sending rules created afterwards; rules that already exist keep their own copy of the conditions.</span>
+        <button type="button" class="tealbtn" onClick="{{newEvent}}">+ Add event</button>
+      </div>
+      <div style="padding: 0 20px; overflow-y: auto;">
+        <div class="th">
+          <div style="flex: 1.2 1 0;">Name</div>
+          <div style="width: 130px;">Subject</div>
+          <div style="flex: 1.3 1 0;">Description</div>
+          <div style="flex: 1.3 1 0;">Conditions</div>
+          <div style="width: 120px;">Added by</div>
+          <div style="width: 90px;">Status</div>
+          <div style="width: 56px; border-right: 0;"></div>
+        </div>
+        <sc-for list="{{libRows}}" as="l" hint-placeholder-count="10">
+          <div class="tr" style="background: {{l.bg}};">
+            <div style="flex: 1.2 1 0;">{{l.label}}</div>
+            <div style="width: 130px;">{{l.subject}}</div>
+            <div style="flex: 1.3 1 0; color: #4A4A4A;">{{l.desc}}</div>
+            <div style="flex: 1.3 1 0; color: #4A4A4A;">{{l.conds}}</div>
+            <div style="width: 120px;">{{l.by}}</div>
+            <div style="width: 90px;"><span style="padding: 3px 6px; border-radius: 5px; font-size: 12px; color: #FFFFFF; background: {{l.stBg}};">{{l.status}}</span></div>
+            <div style="width: 56px;"><button type="button" class="ib" aria-label="Edit {{l.label}}" onClick="{{l.edit}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F5F5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- RULE PANEL -->
+  <sc-if value="{{panelOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.4);"></div>
+    <div role="dialog" aria-label="{{pTitle}}" style="position: absolute; top: 0; right: 0px; bottom: 0; width: 420px; background: #FFFFFF; box-shadow: -4px 0 16px rgba(0,0,0,0.3); display: flex; flex-direction: column">
+      <div style="height: 56px; flex-shrink: 0; box-sizing: border-box; padding: 0 8px 0 18px; background: #F6F6F6; display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 18px; font-weight: 500; color: #343434;">{{pTitle}}</span><button type="button" class="ib" aria-label="Close" onClick="{{closePanel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#343434" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div>
+      <div style="flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 20px;">
+        <label class="fld"><span class="lb">Rule name *</span><input class="ul" type="text" value="{{dName}}" onChange="{{setDName}}" placeholder="e.g. After the visit"></label>
+        <sc-if value="{{nameErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="margin-top: -14px; font-size: 12px; color: #C62828;">Enter a rule name</span></sc-if>
+        <label class="fld"><span class="lb">Sending event *</span><select class="ul" value="{{dPick}}" onChange="{{setDPick}}"><sc-for list="{{pickOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.key}}">{{o.label}}</option></sc-for></select><span class="hint">Only {{subjLower}} events show, because this survey is about {{subjPlural}}.</span></label>
+        <sc-if value="{{isCustom}}" hint-placeholder-val="{{ false }}">
+        <div class="cond">
+          <span class="lb">{{condTitle}}</span>
+          <sc-if value="{{isAdv}}" hint-placeholder-val="{{ false }}">
+            <span class="badge" style="align-self: flex-start;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#37474F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg>Advanced conditions</span>
+            <span class="hint">These conditions are too technical to show here. Open them in the condition editor to view or change them.</span>
+          </sc-if>
+          <sc-if value="{{notAdv}}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{dConds}}" as="c" hint-placeholder-count="2"><span class="ci">{{c}}</span></sc-for>
+          </sc-if>
+        </div>
+        </sc-if>
+        <sc-if value="{{isCustom}}" hint-placeholder-val="{{ false }}"><span class="hint" style="margin-top: -10px;">Picking a sending event replaces these conditions.</span></sc-if>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #EEF1F2;">
+          <span style="font-size: 14px; font-weight: 500;">Send to *</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <sc-for list="{{dRecips}}" as="rc" hint-placeholder-count="1"><span style="height: 28px; box-sizing: border-box; padding: 0 4px 0 10px; border-radius: 14px; border: 1px solid #D3D8DF; background: #FFFFFF; color: #1F262E; font-size: 13px; display: flex; align-items: center; gap: 4px;">{{rc.label}}<button type="button" class="ib" style="width: 22px; height: 22px;" aria-label="Remove {{rc.label}}" onClick="{{rc.remove}}"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#8A919C" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span></sc-for>
+            <sc-if value="{{noRecips}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-style: italic; color: #8A919C;">No recipients yet</span></sc-if>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 8px;"><label class="fld" style="flex: 1;"><span class="lb">By relation</span><select class="ul" value="{{dRel}}" onChange="{{setDRel}}"><option value="">Choose a relation</option><option value="Store Managers">Store Managers</option><option value="District Managers">District Managers</option><option value="Requester">Requester</option><option value="Assigned technician">Assigned technician</option></select></label><button type="button" class="flat" onClick="{{addRel}}">Add</button></div>
+          <span class="hint">A relation like Store Managers can include several people</span><div style="display: flex; align-items: flex-end; gap: 8px;"><label class="fld" style="flex: 1;"><span class="lb">Or by email</span><input class="ul" type="email" value="{{dEmail}}" onChange="{{setDEmail}}" placeholder="name@company.com"></label><button type="button" class="flat" onClick="{{addEmail}}">Add</button></div>
+          <sc-if value="{{recipErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; color: #C62828;">{{recipErrText}}</span></sc-if>
+          
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #EEF1F2;">
+          <span style="font-size: 14px; font-weight: 500;">Deliver as *</span>
+          <div role="group" aria-label="Deliver as" style="display: flex; flex-direction: column; gap: 8px;">
+            <sc-for list="{{dlOpts}}" as="dv" hint-placeholder-count="3"><label style="display: flex; align-items: center; gap: 10px; font-size: 13px; cursor: pointer;"><input type="checkbox" checked="{{dv.on}}" onChange="{{dv.toggle}}" style="width: 16px; height: 16px; margin: 0; accent-color: #21B8BF;">{{dv.label}}</label></sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="flex-shrink: 0; display: flex; flex-direction: column;">
+        <sc-if value="{{created}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{openEditor}}" style="padding: 10px 18px; border: 0; background: none; text-align: left; font-size: 13px; color: #21B8BF; text-decoration: underline; cursor: pointer;">{{editorLink}}</button></sc-if>
+        <sc-if value="{{notCreated}}" hint-placeholder-val="{{ true }}"></sc-if>
+        <button type="button" onClick="{{closePanel}}" style="width: 100%; padding: 12px; border: 0; background: #F44336; color: #FFFFFF; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">{{cancelLabel}}</button>
+        <button type="button" onClick="{{saveRule}}" style="width: 100%; padding: 12px; border: 0; background: #21B8BF; color: #FFFFFF; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">{{saveLabel}}</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- CONDITION EDITOR (existing shared editor, restyled lightly) -->
+  <sc-if value="{{edOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 8; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: flex-start; padding-top: 120px;">
+      <div role="dialog" aria-label="Edit conditions" style="width: 640px; background: #FFFFFF; box-shadow: 0 11px 15px -7px rgba(0,0,0,0.2), 0 24px 38px 3px rgba(0,0,0,0.14); display: flex; flex-direction: column;">
+        <div style="padding: 14px 16px; background: #F4F4F4; font-size: 17px; font-weight: 500; color: #616161;">{{edTitle}}</div>
+        <div style="padding: 18px 16px; display: flex; flex-direction: column; gap: 14px;">
+          <span class="hint">All conditions must be true for the rule to send.</span>
+          <sc-if value="{{edAdv}}" hint-placeholder-val="{{ false }}">
+            <textarea readonly="" rows="6" style="border: 1px solid #C9CED1; border-radius: 3px; padding: 10px; font-family: Menlo, Consolas, monospace; font-size: 12px; color: #343434; background: #FAFBFC;">eval: record.class == 'PM' &amp;&amp; record.completed_at &amp;&amp;
+  record.facility.region_id.in?([12, 14, 19]) &amp;&amp;
+  record.assignments.any? { |a| a.vendor.tier == 'A' }</textarea>
+            <span class="hint">Advanced conditions can only be changed by Fexa staff. Saving here keeps them as they are.</span>
+          </sc-if>
+          <sc-if value="{{edSimple}}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{edRows}}" as="e" hint-placeholder-count="2">
+              <div style="display: flex; align-items: flex-end; gap: 10px;">
+                <span style="width: 30px; font-size: 12px; color: #8A919C; padding-bottom: 8px;">{{e.join}}</span>
+                <label class="fld" style="flex: 1.2;"><span class="lb">Field</span><select class="sel" value="{{e.f}}" onChange="{{e.setF}}"><sc-for list="{{fieldOpts}}" as="fo" hint-placeholder-count="6"><option value="{{fo}}">{{fo}}</option></sc-for></select></label>
+                <label class="fld" style="flex: 1;"><span class="lb">Operator</span><select class="sel" value="{{e.op}}" onChange="{{e.setOp}}"><sc-for list="{{opOpts}}" as="oo" hint-placeholder-count="5"><option value="{{oo}}">{{oo}}</option></sc-for></select></label>
+                <label class="fld" style="flex: 1;"><span class="lb">Value</span><sc-if value="{{e.isList}}" hint-placeholder-val="{{ true }}"><select class="sel" value="{{e.v}}" onChange="{{e.setV}}"><option value="">Choose a value</option><sc-for list="{{e.vals}}" as="vo" hint-placeholder-count="4"><option value="{{vo}}">{{vo}}</option></sc-for></select></sc-if><sc-if value="{{e.isDate}}" hint-placeholder-val="{{ false }}"><input class="sel" type="date" value="{{e.v}}" onChange="{{e.setV}}"></sc-if><sc-if value="{{e.noV}}" hint-placeholder-val="{{ false }}"><input class="sel" type="text" disabled="" placeholder="—"></sc-if></label>
+                <button type="button" class="ib" aria-label="Remove condition" onClick="{{e.del}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A919C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              </div>
+            </sc-for>
+            <button type="button" class="flat" onClick="{{addRow}}" style="align-self: flex-start;">+ Add condition</button>
+            <sc-if value="{{edErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; color: #C62828;">Add at least one condition. A rule with no conditions never sends.</span></sc-if>
+            <sc-if value="{{edForRule}}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 1px solid #EEF1F2;">
+                <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;"><input type="checkbox" checked="{{edSave}}" onChange="{{toggleEdSave}}" style="width: 18px; height: 18px; margin: 0; accent-color: #21B8BF; flex-shrink: 0;"><span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 14px;">Also save as a sending event</span><span class="hint">Reuse these conditions on other {{subjLower}} surveys with one pick. You can manage them under Survey Templates › Sending Events.</span></span></label>
+                <sc-if value="{{edSave}}" hint-placeholder-val="{{ false }}">
+                  <label class="fld"><span class="lb">Event name *</span><div style="display: flex; align-items: center; gap: 6px;"><span style="font-size: 14px; color: #5F5F5F; white-space: nowrap;">When {{subjA}}</span><input class="ul" style="flex: 1;" type="text" value="{{edOptName}}" onChange="{{setEdOptName}}" placeholder="e.g. is completed in Canada East"></div></label>
+                  <sc-if value="{{edOptErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; color: #C62828;">Enter a name for the event</span></sc-if>
+                  <label class="fld"><span class="lb">Description</span><input class="ul" type="text" value="{{edOptDesc}}" onChange="{{setEdOptDesc}}" placeholder="When to use this option"></label>
+                </sc-if>
+              </div>
+            </sc-if>
+          </sc-if>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 6px; padding: 10px 16px; background: #F4F4F4;">
+          <button type="button" class="redbtn" onClick="{{closeEditor}}">Cancel</button>
+          <button type="button" class="tealbtn" onClick="{{saveEditor}}">Save</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ADMIN EVENT PANEL -->
+  <sc-if value="{{evOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.4);"></div>
+    <div role="dialog" aria-label="{{evTitle}}" style="position: absolute; top: 0; right: 0; bottom: 0; width: 520px; background: #FFFFFF; box-shadow: -4px 0 16px rgba(0,0,0,0.3); display: flex; flex-direction: column;">
+      <div style="height: 56px; flex-shrink: 0; box-sizing: border-box; padding: 0 8px 0 18px; background: #F6F6F6; display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 18px; font-weight: 500; color: #343434;">{{evTitle}}</span><button type="button" class="ib" aria-label="Close" onClick="{{closeEvent}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#343434" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div>
+      <div style="flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 20px;">
+        <sc-if value="{{eSubjFree}}" hint-placeholder-val="{{ true }}"><label class="fld"><span class="lb">Subject *</span><select class="ul" value="{{eSubj}}" onChange="{{setESubj}}"><sc-for list="{{subjOpts}}" as="so" hint-placeholder-count="5"><option value="{{so}}">{{so}}</option></sc-for></select></label></sc-if>
+        <sc-if value="{{eFromRule}}" hint-placeholder-val="{{ false }}"><div class="fld"><span class="lb">Subject</span><div style="height: 34px; box-sizing: border-box; border-bottom: 1px dotted #A8B0B5; display: flex; align-items: center; font-size: 14px; color: rgba(17,17,17,0.6);">{{eSubj}}</div><span class="hint">Matches this survey. The new event is selected on your rule when you save.</span></div></sc-if>
+        <label class="fld"><span class="lb">Event name *</span><div style="display: flex; align-items: center; gap: 6px;"><span style="font-size: 14px; color: #5F5F5F; white-space: nowrap;">When {{eSubjA}}</span><input class="ul" style="flex: 1;" type="text" value="{{eLabel}}" onChange="{{setELabel}}" placeholder="e.g. is completed as a PM"></div><span class="hint">Shown in the Sending event list on every {{eSubjLower}} survey.</span></label>
+        <sc-if value="{{eNameErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="margin-top: -14px; font-size: 12px; color: #C62828;">Enter a name</span></sc-if>
+        <label class="fld"><span class="lb">Description</span><textarea rows="2" value="{{eDesc}}" onChange="{{setEDesc}}" placeholder="When to use this option, e.g. PM work orders only" style="border: 0; border-bottom: 1px solid #A8B0B5; resize: none; padding: 4px 0; font-size: 14px; color: #111111; outline-offset: 2px;"></textarea></label>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 14px; font-weight: 500;">Conditions</span>
+          <span class="hint" style="margin-top: -6px;">All conditions must be true for the event to fire.</span>
+          <sc-for list="{{eRows}}" as="e" hint-placeholder-count="2">
+            <div style="display: flex; align-items: flex-end; gap: 8px;">
+              <span style="width: 26px; flex-shrink: 0; font-size: 12px; color: #8A919C; padding-bottom: 8px;">{{e.join}}</span>
+              <label class="fld" style="flex: 1.2; min-width: 0;"><span class="lb">Field</span><select class="sel" value="{{e.f}}" onChange="{{e.setF}}"><sc-for list="{{fieldOpts}}" as="fo" hint-placeholder-count="6"><option value="{{fo}}">{{fo}}</option></sc-for></select></label>
+              <label class="fld" style="flex: 1; min-width: 0;"><span class="lb">Operator</span><select class="sel" value="{{e.op}}" onChange="{{e.setOp}}"><sc-for list="{{opOpts}}" as="oo" hint-placeholder-count="5"><option value="{{oo}}">{{oo}}</option></sc-for></select></label>
+              <label class="fld" style="flex: 1; min-width: 0;"><span class="lb">Value</span><sc-if value="{{e.isList}}" hint-placeholder-val="{{ true }}"><select class="sel" value="{{e.v}}" onChange="{{e.setV}}"><option value="">Choose a value</option><sc-for list="{{e.vals}}" as="vo" hint-placeholder-count="4"><option value="{{vo}}">{{vo}}</option></sc-for></select></sc-if><sc-if value="{{e.isDate}}" hint-placeholder-val="{{ false }}"><input class="sel" type="date" value="{{e.v}}" onChange="{{e.setV}}"></sc-if><sc-if value="{{e.noV}}" hint-placeholder-val="{{ false }}"><input class="sel" type="text" disabled="" placeholder="—"></sc-if></label>
+              <button type="button" class="ib" aria-label="Remove condition" onClick="{{e.del}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A919C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            </div>
+          </sc-for>
+          <sc-if value="{{eNoConds}}" hint-placeholder-val="{{ false }}"><span style="font-style: italic; color: #8A919C;">No conditions yet</span></sc-if>
+          <button type="button" class="flat" onClick="{{eAddRow}}" style="align-self: flex-start; color: #189DA3;">+ Add condition</button>
+        </div>
+        <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer;"><input type="checkbox" checked="{{eActive}}" onChange="{{toggleEActive}}" style="width: 18px; height: 18px; accent-color: #21B8BF;">Show in the Sending event list</label>
+        <span class="hint" style="margin-top: -14px;">Turn off to hide it from new rules. Rules that already use it keep working.</span>
+      </div>
+      <div style="flex-shrink: 0; display: flex; justify-content: flex-end; gap: 6px; padding: 10px 16px; background: #F4F4F4;">
+        <button type="button" class="redbtn" onClick="{{closeEvent}}">Cancel</button>
+        <button type="button" class="tealbtn" onClick="{{saveEvent}}">Save</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 9; background: #323232; color: #FFFFFF; padding: 12px 22px; font-size: 14px; box-shadow: 0 3px 5px rgba(0,0,0,0.3);">{{toast}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"subject":{"editor":"enum","options":["Work Order","Visit","Assignment","Store","Asset"],"default":"Work Order","section":"Prototype","label":"Survey subject"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const C = (f, op, v) => ({ f, op, v: v || '' });
+    this.state = {
+      view: 'tpl', panel: null, ed: null, ev: null, toastOn: false,
+      lib: [
+        { id: 'l1', desc: 'Any completed reactive work order.', subject: 'Work Order', label: 'is completed', conds: [C('Status', 'is equal to', 'Completed'), C('Type', 'is equal to', 'Reactive')], by: 'Fexa', active: true },
+        { id: 'l2', subject: 'Work Order', label: 'is closed', conds: [C('Status', 'is equal to', 'Closed')], by: 'Fexa', active: true },
+        { id: 'l3', subject: 'Work Order', label: 'is created', conds: [C('Status', 'is equal to', 'New')], by: 'Fexa', active: true },
+        { id: 'l4', subject: 'Work Order', label: 'is put on hold', conds: [C('Status', 'is equal to', 'On Hold')], by: 'Fexa', active: true },
+        { id: 'l5', desc: 'As soon as the technician checks in on site.', subject: 'Visit', label: 'is checked in', conds: [C('Check-in time', 'is not blank')], by: 'Fexa', active: true },
+        { id: 'l6', desc: 'When the technician checks out of the visit.', subject: 'Visit', label: 'is checked out', conds: [C('Check-out time', 'is not blank')], by: 'Fexa', active: true },
+        { id: 'l7', subject: 'Assignment', label: 'is accepted', conds: [C('Status', 'is equal to', 'Accepted')], by: 'Fexa', active: true },
+        { id: 'l8', subject: 'Assignment', label: 'is completed', conds: [C('Status', 'is equal to', 'Completed')], by: 'Fexa', active: true },
+        { id: 'l9', subject: 'Store', label: 'changes status', conds: [C('Status', 'has changed')], by: 'Fexa', active: true },
+        { id: 'l10', subject: 'Asset', label: 'is marked out of service', conds: [C('Status', 'is equal to', 'Out of Service')], by: 'Fexa', active: true },
+        { id: 'l11', desc: 'Completed preventative maintenance work orders.', subject: 'Work Order', label: 'is completed as a PM', conds: [C('Status', 'is equal to', 'Completed'), C('Type', 'is equal to', 'Preventative Maintenance')], by: 'Molly Zechar', active: true },
+        { id: 'l12', subject: 'Work Order', label: 'is re-opened', conds: [C('Status', 'has changed'), C('Status', 'is equal to', 'Re-opened')], by: 'Molly Zechar', active: false }
+      ],
+      rules: null
+    };
+  }
+  subj() { return this.state.subj || this.props.subject || 'Work Order'; }
+  seed() {
+    const C = (f, op, v) => ({ f, op, v: v || '' });
+    const s = this.subj();
+    if (s === 'Work Order') return [
+      { id: 'r1', name: 'After a work order is done', pick: 'l1', custom: false, adv: false, conds: [C('Status', 'is equal to', 'Completed'), C('Type', 'is equal to', 'Reactive')], rel: 'Store Managers', email: '' },
+      { id: 'r2', name: 'Canada East emergencies', pick: null, custom: true, adv: false, conds: [C('Status', 'is equal to', 'Completed'), C('Priority', 'is equal to', 'P1 - Emergency'), C('Store region', 'is equal to', 'Canada East')], rel: '', email: 'fm.canada@walmart.com' },
+      { id: 'r3', name: 'PM follow-up', pick: null, custom: true, adv: true, conds: [], rel: 'Assigned technician', email: '' }
+    ];
+    const first = this.state.lib.find((l) => l.subject === s);
+    const SEED = {
+      'Visit': ['After the technician checks out', 'Assigned technician', 'Canada bakery visits', [C('Check-out time', 'is not blank'), C('Store region', 'is equal to', 'Canada East'), C('Trade', 'is equal to', 'Bakery Equipment')], 'qa.canada@walmart.com'],
+      'Assignment': ['When the vendor accepts', 'Assigned technician', 'Tier A vendors only', [C('Status', 'is equal to', 'Completed'), C('Trade', 'is equal to', 'HVAC')], 'vendor.qa@walmart.com'],
+      'Store': ['Store status changes', 'Store Managers', 'Remodel stores', [C('Status', 'is equal to', 'Remodel'), C('Store region', 'is equal to', 'Canada West')], 'remodels@walmart.com'],
+      'Asset': ['Asset goes out of service', 'Store Managers', 'Ovens out of service', [C('Status', 'is equal to', 'Out of Service'), C('Category', 'is equal to', 'Bakery Equipment')], 'assets@walmart.com']
+    }[s];
+    const out = [];
+    if (first) out.push({ id: 'r1', name: SEED ? SEED[0] : 'First rule', pick: first.id, custom: false, adv: false, conds: first.conds.map((c) => Object.assign({}, c)), rel: SEED ? SEED[1] : 'Store Managers', email: '' });
+    if (SEED) out.push({ id: 'r2', name: SEED[2], pick: null, custom: true, adv: false, conds: SEED[3], rel: '', email: SEED[4] });
+    return out;
+  }
+  rules() { return this.state.rules || this.seed(); }
+  say(msg) { this.setState({ toastOn: true, toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toastOn: false }), 2400); }
+  vals(f) {
+    return ({
+      'Status': ['New', 'Open', 'Accepted', 'In Progress', 'On Hold', 'Re-opened', 'Completed', 'Closed', 'Remodel', 'Out of Service'],
+      'Priority': ['P1 - Emergency', 'P2 - Urgent', 'P3 - Routine', 'P4 - Scheduled'],
+      'Category': ['Plumbing', 'HVAC', 'Electrical', 'Refrigeration', 'Bakery Equipment', 'Doors & Locks', 'Roofing', 'General Maintenance'],
+      'Class': ['Plumbing', 'HVAC', 'Electrical', 'Refrigeration', 'Bakery Equipment', 'Doors & Locks', 'Roofing', 'General Maintenance'],
+      'Trade': ['Plumbing', 'HVAC', 'Electrical', 'Refrigeration', 'Bakery Equipment', 'Doors & Locks', 'Roofing', 'General Maintenance'],
+      'Type': ['Reactive', 'Preventative Maintenance'],
+      'Store region': ['Canada East', 'Canada West', 'Canada Central']
+    })[f] || null;
+  }
+  rowKind(c) {
+    const noV = c.op === 'is blank' || c.op === 'is not blank' || c.op === 'has changed';
+    const isDate = !noV && /time$/.test(c.f);
+    return { noV, isDate, isList: !noV && !isDate, vals: this.vals(c.f) || [] };
+  }
+  recipsOf(r) { return r.recips || [r.rel || r.email].filter(Boolean); }
+  sentence(c) { return c.op === 'is blank' || c.op === 'is not blank' || c.op === 'has changed' ? c.f + ' ' + c.op : c.f + ' ' + c.op + ' "' + c.v + '"'; }
+  renderVals() {
+    const s = this.state;
+    const subject = this.subj();
+    const A = { 'Work Order': 'a work order', 'Visit': 'a visit', 'Assignment': 'an assignment', 'Store': 'a store', 'Asset': 'an asset' };
+    const PL = { 'Work Order': 'work orders', 'Visit': 'visits', 'Assignment': 'assignments', 'Store': 'stores', 'Asset': 'assets' };
+    const TPL = { 'Work Order': 'Work Order Follow-up', 'Visit': 'Bakery Oven Inspection', 'Assignment': 'Vendor Assignment Check', 'Store': 'Store Walk', 'Asset': 'Asset Condition Check' };
+    const lib = s.lib;
+    const libFor = lib.filter((l) => l.subject === subject && l.active);
+    const rules = this.rules();
+    const I = {
+      check: 'M4 4h16v16H4zM8 12l3 3 5-6', gear: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',
+      wrench: 'M5 19l8-8M13 11a4 4 0 1 1 5-5l-3 1-1 3z', tag: 'M4 4h8l8 8-8 8-8-8zM8 8h.01', building: 'M6 4h12v16H6zM10 8h.01M14 8h.01M10 12h.01M14 12h.01', gauge: 'M4 17a8 8 0 1 1 16 0M12 17l4-6'
+    };
+    const nav = [['Dashboard', 'gauge', null], ['Work Orders', 'wrench', null], ['Assets', 'tag', null], ['Facilities', 'building', null], ['Survey Templates', 'check', 'tpl'], ['Administration', 'gear', null]].map(([label, ic, v]) => {
+      const cur = v === 'tpl' && (s.view === 'tpl' || s.view === 'admin');
+      const hasSub = v === 'tpl';
+      const subs = hasSub ? [['Survey Templates', 'list'], ['Sending Events', 'admin']].map(([sl, sv]) => {
+        const on = sv === 'admin' ? s.view === 'admin' : false;
+        return { label: sl, cur: on ? 'page' : 'false', c: on ? '#FFFFFF' : 'rgba(255,255,255,0.8)', w: on ? '500' : '400', bg: on ? '#0A5A84' : 'transparent',
+          go: () => { if (sv === 'admin') this.setState({ view: 'admin', adminOpen: true, panel: null, ed: null }); else this.say('Opens the Survey Templates list'); } };
+      }) : [];
+      return { hasSub, subs, label, d: I[ic], cur: cur ? 'page' : 'false', bg: cur ? '#094B6E' : 'transparent', stripe: cur ? 'inset 3px 0 0 #89C826' : 'none', go: () => { if (v) this.setState({ view: v, panel: null, ev: null, ed: null }); } };
+    });
+    const steps = [['Details', 'Name, expiry, status', false], ['Questions', '6 questions', false], ['Sending rules', rules.length + (rules.length === 1 ? ' rule' : ' rules'), true], ['Responses', '0 sent', false]].map(([label, sub, cur]) => ({ label, sub, bg: cur ? '#89C826' : 'transparent', sh: cur ? '0 1px 3px rgba(0,0,0,0.3)' : 'none', w: cur ? '600' : '400', c: cur ? '#FFFFFF' : '#111111', sc: cur ? 'rgba(255,255,255,0.9)' : '#5F5F5F' }));
+    const libName = (id) => { const l = lib.find((x) => x.id === id); return l ? l.label : ''; };
+    const ruleRows = rules.map((r) => {
+      const rl = this.recipsOf(r); const to = rl.slice(0, 2).join(', ') + (rl.length > 2 ? ' +' + (rl.length - 2) + ' more' : '');
+      const when = r.adv ? 'Advanced conditions' : (r.custom ? r.conds.map((c) => this.sentence(c)).join(' and ') : 'When ' + A[subject] + ' ' + libName(r.pick));
+      return { name: r.name, summary: when + ' · to ' + to, hasBadge: r.custom, badge: r.adv ? 'Advanced' : 'Custom conditions',
+        bg: s.panel && s.panel.id === r.id ? '#EFF2F2' : '#FFFFFF',
+        edit: () => this.setState({ panel: { id: r.id, created: true, d: Object.assign(JSON.parse(JSON.stringify(r)), { recips: this.recipsOf(r), email: '', relSel: '' }) } }),
+        del: () => { this.setState({ rules: rules.filter((x) => x.id !== r.id) }); this.say('Rule deleted'); } };
+    });
+
+    // panel
+    const p = s.panel;
+    const d = p ? p.d : null;
+    const setD = (patch) => this.setState({ panel: Object.assign({}, p, { d: Object.assign({}, d, patch) }), nameErr: false, recipErr: '' });
+    const dConds = d ? d.conds.map((c) => this.sentence(c)) : [];
+
+    // condition editor
+    const ed = s.ed;
+    const fields = ['Status', 'Priority', 'Type', 'Category', 'Class', 'Trade', 'Store region', 'Check-in time', 'Check-out time'];
+    const ops = ['is equal to', 'is not equal to', 'is blank', 'is not blank', 'has changed'];
+    const edRows = ed && !ed.adv ? ed.rows.map((r, i) => {
+      const setRow = (patch) => { const rows = ed.rows.slice(); rows[i] = Object.assign({}, rows[i], patch); this.setState({ ed: Object.assign({}, ed, { rows, err: false }) }); };
+      const noV = r.op === 'is blank' || r.op === 'is not blank' || r.op === 'has changed';
+      return { join: i === 0 ? 'If' : 'and', f: r.f, op: r.op, v: r.v, ...this.rowKind(r), vPh: noV ? '—' : 'Value',
+        setF: (e) => setRow({ f: e.target.value, v: '' }), setOp: (e) => setRow({ op: e.target.value }), setV: (e) => setRow({ v: e.target.value }),
+        del: () => this.setState({ ed: Object.assign({}, ed, { rows: ed.rows.filter((_, k) => k !== i) }) }) };
+    }) : [];
+
+    // admin event panel
+    const ev = s.ev;
+
+    return {
+      nav, steps, isTpl: s.view === 'tpl', isAdmin: s.view === 'admin',
+      goList: () => this.say('Opens the Survey Templates list'),
+      goAdmin: () => this.setState({ view: 'admin', adminOpen: true, panel: null, ed: null }),
+      adminTabIdle: s.view === 'tpl' && !!s.adminOpen,
+      goTpl: () => this.setState({ view: 'tpl', ev: null, ed: null }),
+      setSubj: (e) => this.setState({ subj: e.target.value, rules: null, panel: null }),
+      subject, tplName: TPL[subject], subjA: A[subject], subjLower: subject.toLowerCase(), subjPlural: PL[subject],
+      ruleRows, noRules: rules.length === 0,
+      newRule: () => {
+        const f = libFor[0];
+        this.setState({ panel: { id: null, created: false, d: { id: null, name: '', pick: f ? f.id : null, custom: false, adv: false, conds: f ? f.conds.map((c) => Object.assign({}, c)) : [], recips: [], rel: '', email: '' } }, nameErr: false, recipErr: '' });
+      },
+      panelOpen: !!p, pTitle: p ? (p.id ? (d.name || 'Sending rule') : 'New sending rule') : '',
+      dName: d ? d.name : '', setDName: (e) => setD({ name: e.target.value }),
+      dPick: d ? (d.custom ? 'custom' : d.pick) : '',
+      isCustom: !!(d && d.custom), isAdv: !!(d && d.adv), notAdv: !(d && d.adv),
+      pickOpts: (d && d.custom ? [{ key: 'custom', label: 'Custom conditions' }] : []).concat(libFor.map((l) => ({ key: l.id, label: 'When ' + A[subject] + ' ' + l.label }))).concat([{ key: '__new', label: '+ Create a new sending event…' }]),
+      setDPick: (e) => { if (e.target.value === '__new') { this.setState({ ev: { id: null, fromRule: true, desc: '', subject, label: '', conds: [{ f: 'Status', op: 'is equal to', v: '' }], active: true, err: false } }); return; } const l = lib.find((x) => x.id === e.target.value); if (l) setD({ pick: l.id, custom: false, adv: false, conds: l.conds.map((c) => Object.assign({}, c)) }); },
+      condTitle: d && (p.created || d.custom) ? 'Conditions on this rule' : 'Conditions this adds',
+      dConds,
+      dlOpts: ['Email link', 'In Fexa', 'External App'].map((label) => { const cur = (d && d.deliver) || ['Email link']; const on = cur.indexOf(label) >= 0; return { label, on, toggle: () => { if (on && cur.length === 1) return; setD({ deliver: on ? cur.filter((x) => x !== label) : cur.concat([label]) }); } }; }),
+      dRel: d ? (d.relSel || '') : '', setDRel: (e) => setD({ relSel: e.target.value }),
+      dRecips: d ? this.recipsOf(d).map((x) => ({ label: x, remove: () => setD({ recips: this.recipsOf(d).filter((y) => y !== x) }) })) : [],
+      noRecips: !!(d && !this.recipsOf(d).length),
+      addRel: () => { const v = d.relSel; if (!v) return; const cur = this.recipsOf(d); if (cur.indexOf(v) < 0) setD({ recips: cur.concat([v]), relSel: '' }); else setD({ relSel: '' }); },
+      addEmail: () => { const v = (d.email || '').trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { this.setState({ recipErr: 'Enter a valid email address, e.g. name@company.com' }); return; } const cur = this.recipsOf(d); if (cur.indexOf(v) >= 0) { this.setState({ recipErr: v + ' is already added' }); return; } setD({ recips: cur.concat([v]), email: '' }); },
+      dEmail: d ? (d.email || '') : '', setDEmail: (e) => setD({ email: e.target.value }),
+      nameErr: !!s.nameErr, recipErr: !!s.recipErr, recipErrText: s.recipErr || '',
+      created: !!(p && p.created), notCreated: !(p && p.created),
+      editorLink: d && d.adv ? 'Open in condition editor' : 'More options: conditions',
+      cancelLabel: p && p.created && !p.id ? 'Close' : 'Cancel',
+      saveLabel: p && p.created ? 'Save changes' : 'Create rule',
+      closePanel: () => this.setState({ panel: null }),
+      saveRule: () => {
+        if (!d.name.trim()) { this.setState({ nameErr: true }); return; }
+        if (!this.recipsOf(d).length) { this.setState({ recipErr: 'Add at least one recipient' }); return; }
+        if (!p.created) {
+          const id = 'r' + Date.now();
+          const nr = Object.assign({}, d, { id });
+          this.setState({ rules: rules.concat([nr]), panel: { id, created: true, d: nr } });
+          this.say('Rule created. You can now add custom conditions.');
+        } else {
+          this.setState({ rules: rules.map((r) => (r.id === d.id ? Object.assign({}, d) : r)), panel: null });
+          this.say('Changes saved');
+        }
+      },
+      openEditor: () => this.setState({ ed: { target: 'rule', adv: d.adv, rows: d.conds.map((c) => Object.assign({}, c)) } }),
+      edOpen: !!ed, edAdv: !!(ed && ed.adv), edSimple: !(ed && ed.adv), edErr: !!(ed && ed.err),
+      edForRule: !!(ed && ed.target === 'rule'), edSave: !!(ed && ed.saveOpt), edOptErr: !!(ed && ed.optErr),
+      toggleEdSave: () => this.setState({ ed: Object.assign({}, ed, { saveOpt: !ed.saveOpt, optErr: false }) }),
+      edOptName: ed ? (ed.optName || '') : '', setEdOptName: (e) => this.setState({ ed: Object.assign({}, ed, { optName: e.target.value, optErr: false }) }),
+      edOptDesc: ed ? (ed.optDesc || '') : '', setEdOptDesc: (e) => this.setState({ ed: Object.assign({}, ed, { optDesc: e.target.value }) }),
+      edTitle: 'Rule conditions',
+      edRows, fieldOpts: fields, opOpts: ops,
+      addRow: () => this.setState({ ed: Object.assign({}, ed, { rows: ed.rows.concat([{ f: 'Status', op: 'is equal to', v: '' }]), err: false }) }),
+      closeEditor: () => this.setState({ ed: null }),
+      saveEditor: () => {
+        if (ed.adv) { this.setState({ ed: null }); return; }
+        if (!ed.rows.length) { this.setState({ ed: Object.assign({}, ed, { err: true }) }); return; }
+        if (ed.target === 'event') { this.setState({ ed: null, ev: Object.assign({}, ev, { conds: ed.rows }) }); return; }
+        if (ed.saveOpt && !(ed.optName || '').trim()) { this.setState({ ed: Object.assign({}, ed, { optErr: true }) }); return; }
+        if (ed.saveOpt) {
+          const opt = { id: 'l' + Date.now(), desc: (ed.optDesc || '').trim(), subject, label: ed.optName.trim(), conds: ed.rows.map((c) => Object.assign({}, c)), by: 'FEXA Support', active: true };
+          const nd2 = Object.assign({}, d, { conds: ed.rows, custom: false, pick: opt.id });
+          this.setState({ ed: null, lib: lib.concat([opt]), panel: Object.assign({}, p, { d: nd2 }), rules: rules.map((r) => (r.id === d.id ? nd2 : r)) });
+          this.say('Saved. "' + opt.label + '" is now a sending event');
+          return;
+        }
+        const nd = Object.assign({}, d, { conds: ed.rows, custom: true, pick: null });
+        this.setState({ ed: null, panel: Object.assign({}, p, { d: nd }), rules: rules.map((r) => (r.id === d.id ? nd : r)) });
+        this.say('Conditions saved on this rule');
+      },
+
+      libRows: lib.map((l, i) => ({ desc: l.desc || '—', label: 'When ' + A[l.subject] + ' ' + l.label, subject: l.subject, conds: l.conds.map((c) => this.sentence(c)).join(' · '), by: l.by, status: l.active ? 'Active' : 'Hidden', stBg: l.active ? '#2E7D32' : '#5A7F93', bg: i % 2 ? '#FAFBFC' : '#FFFFFF',
+        edit: () => this.setState({ ev: { id: l.id, desc: l.desc || '', subject: l.subject, label: l.label, conds: l.conds.map((c) => Object.assign({}, c)), active: l.active, err: false } }) })),
+      newEvent: () => this.setState({ ev: { id: null, desc: '', subject: subject, label: '', conds: [{ f: 'Status', op: 'is equal to', v: '' }], active: true, err: false } }),
+      eFromRule: !!(ev && ev.fromRule), eSubjFree: !(ev && ev.fromRule),
+      evOpen: !!ev, evTitle: ev && ev.id ? 'Edit sending event' : 'New sending event',
+      eDesc: ev ? ev.desc : '', setEDesc: (e) => this.setState({ ev: Object.assign({}, ev, { desc: e.target.value }) }),
+      subjOpts: Object.keys(A),
+      eSubj: ev ? ev.subject : '', setESubj: (e) => this.setState({ ev: Object.assign({}, ev, { subject: e.target.value }) }),
+      eSubjA: ev ? A[ev.subject] : '', eSubjLower: ev ? ev.subject.toLowerCase() : '',
+      eLabel: ev ? ev.label : '', setELabel: (e) => this.setState({ ev: Object.assign({}, ev, { label: e.target.value, err: false }) }),
+      eNameErr: !!(ev && ev.err),
+      eCondText: ev ? ev.conds.map((c) => this.sentence(c)) : [], eNoConds: !!(ev && !ev.conds.length),
+      eRows: ev ? ev.conds.map((r, i) => {
+        const setRow = (patch) => { const conds = ev.conds.slice(); conds[i] = Object.assign({}, conds[i], patch); this.setState({ ev: Object.assign({}, ev, { conds }) }); };
+        const noV = r.op === 'is blank' || r.op === 'is not blank' || r.op === 'has changed';
+        return { join: i === 0 ? 'If' : 'and', f: r.f, op: r.op, v: r.v, ...this.rowKind(r), vPh: noV ? '—' : 'Value',
+          setF: (e) => setRow({ f: e.target.value, v: '' }), setOp: (e) => setRow({ op: e.target.value }), setV: (e) => setRow({ v: e.target.value }),
+          del: () => this.setState({ ev: Object.assign({}, ev, { conds: ev.conds.filter((_, k) => k !== i) }) }) };
+      }) : [],
+      eAddRow: () => this.setState({ ev: Object.assign({}, ev, { conds: ev.conds.concat([{ f: 'Status', op: 'is equal to', v: '' }]) }) }),
+      openEventEditor: () => this.setState({ ed: { target: 'event', adv: false, rows: ev.conds.length ? ev.conds.map((c) => Object.assign({}, c)) : [{ f: 'Status', op: 'is equal to', v: '' }] } }),
+      eActive: !!(ev && ev.active), toggleEActive: () => this.setState({ ev: Object.assign({}, ev, { active: !ev.active }) }),
+      closeEvent: () => this.setState({ ev: null }),
+      saveEvent: () => {
+        if (!ev.label.trim()) { this.setState({ ev: Object.assign({}, ev, { err: true }) }); return; }
+        if (!ev.conds.length) { this.say('Add at least one condition'); return; }
+        if (ev.conds.some((c) => !c.v.trim() && !(c.op === 'is blank' || c.op === 'is not blank' || c.op === 'has changed'))) { this.say('Fill in a value for each condition'); return; }
+        const rec = { id: ev.id || 'l' + Date.now(), desc: ev.desc, subject: ev.subject, label: ev.label.trim(), conds: ev.conds, by: ev.id ? (lib.find((x) => x.id === ev.id) || {}).by : 'FEXA Support', active: ev.active };
+        if (ev.fromRule && p) {
+          const nd = Object.assign({}, d, { pick: rec.id, custom: false, adv: false, conds: rec.conds.map((c) => Object.assign({}, c)) });
+          this.setState({ lib: lib.concat([rec]), ev: null, panel: Object.assign({}, p, { d: nd }) });
+          this.say('"' + rec.label + '" created and selected on this rule');
+          return;
+        }
+        this.setState({ lib: ev.id ? lib.map((x) => (x.id === ev.id ? rec : x)) : lib.concat([rec]), ev: null });
+        this.say(ev.id ? 'Event updated. Existing rules keep their copy.' : 'Sending event added');
+      },
+      toastOn: !!s.toastOn, toast: s.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

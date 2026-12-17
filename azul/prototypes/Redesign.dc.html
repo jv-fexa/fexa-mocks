@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Survey Template — redesign</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#21B8BF;text-decoration:none}a:hover{color:#89C826}
+button,input{font-family:inherit}
+input::placeholder{color:#767676}
+</style>
+</helmet>
+<div style="position: relative; display: flex; flex-wrap: wrap; min-height: 850px; background: #FFFFFF; font-family: Roboto, Arial, sans-serif; font-size: 13px; color: #111111;">
+
+  <nav aria-label="Main" style="flex: 1 0 280px; background: #073B56; color: #FFFFFF; display: flex; flex-direction: column;">
+    <div style="height: 66px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 6px; font-size: 24px;"><span style="font-weight: 600;">Fexa</span><span style="font-weight: 400; color: #8FD3E8;">CMMS</span></div>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="25">
+      <a href="#" style="height: 44px; box-sizing: border-box; padding: 0 20px 0 16px; display: flex; align-items: center; gap: 20px; color: #FFFFFF; text-decoration: none; font-size: 16px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+        <span style="flex-grow: 1;">{{n.label}}</span>
+        <sc-if value="{{n.more}}" hint-placeholder-val="{{ true }}"><svg width="8" height="10" viewBox="0 0 8 10" fill="#FFFFFF" aria-hidden="true"><path d="M0 0l8 5-8 5z"></path></svg></sc-if>
+      </a>
+    </sc-for>
+  </nav>
+
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+
+    <div style="min-height: 66px; box-sizing: border-box; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.2); position: relative;">
+      <div style="flex: 0 1 436px; height: 36px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; gap: 12px; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,0.3); color: #757575;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#757575" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M16 16l5 5"></path></svg>
+        <span style="flex-grow: 1;">Search...</span>
+      </div>
+      <div style="flex-grow: 1;"></div>
+      <button type="button" aria-label="Create" style="width: 42px; height: 42px; border-radius: 50%; border: 0; background: #89C826; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+      <button type="button" aria-label="Help" style="width: 42px; height: 42px; border-radius: 50%; border: 0; background: #073B56; color: #FFFFFF; font-size: 20px; font-weight: 600; cursor: pointer;">?</button>
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <div style="width: 38px; height: 38px; border-radius: 50%; background: #F5E10B; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #3A3300;">FS</div>
+        <span>FEXA Support</span>
+      </div>
+    </div>
+
+    <div style="height: 52px; flex-shrink: 0; background: #E1E9ED; display: flex; align-items: flex-end; overflow: hidden; margin-top: 4px;">
+      <div style="width: 200px; height: 52px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500;">Survey Templates</div>
+      <div style="width: 200px; height: 52px; box-sizing: border-box; background: #F6F6F6; border-top: 4px solid #89C826; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; box-shadow: 0 1px 5px rgba(0,0,0,0.3);">Work Satisfaction</div>
+    </div>
+
+    <div style="padding: 16px 16px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+      <h1 style="margin: 0; font-size: 22px; font-weight: 500;">Work Satisfaction</h1>
+      <span style="height: 28px; box-sizing: border-box; padding: 0 10px; border-radius: 5px; font-size: 13px; display: flex; align-items: center; gap: 6px; background: {{badge.bg}}; color: {{badge.c}};"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{badge.dot}};"></span>{{badge.label}}</span>
+      <div style="flex-grow: 1;"></div>
+      <button type="button" onClick="{{openPreview}}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 2px; background: transparent; text-transform: uppercase; color: #111111; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>Preview</button>
+      <button type="button" onClick="{{openSend}}" disabled="{{noQs}}" title="{{sendTitle}}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 2px; background: transparent; text-transform: uppercase; color: #111111; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; opacity: {{sendOp}};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L2 11l7 3 3 7z"></path></svg>Send now…</button>
+      <button type="button" style="height: 36px; padding: 0 18px; border: 0; border-radius: 2px; background: #21B8BF; color: #FFFFFF; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Save</button>
+    </div>
+
+    <sc-if value="{{warnNoRules}}" hint-placeholder-val="{{ false }}">
+      <div style="margin: 0 16px 12px; padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: #FFF6E5; border: 2px solid #F5A623; border-radius: 0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5h.01"></path></svg>
+        <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 14px; font-weight: 500; color: #5C3D00;">This survey only sends manually</span>
+          <span style="color: #4A4A4A;">It's active, but with no schedule or event trigger it won't go out automatically. Use Send now, or add a sending rule.</span>
+        </div>
+        <button type="button" onClick="{{goRules}}" style="height: 34px; padding: 0 12px; border: 0; border-radius: 2px; background: transparent; color: #2381BF; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Add sending rule</button>
+      </div>
+    </sc-if>
+
+    <div style="flex-grow: 1; padding: 0 16px 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px;">
+
+      <nav aria-label="Survey setup" style="flex: 0 0 178px; align-self: flex-start; background: #E1E9ED; box-shadow: 0 1px 3px rgba(0,0,0,0.2); display: flex; flex-direction: column;">
+        <sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+          <button type="button" onClick="{{st.click}}" aria-current="{{st.current}}" style="min-height: 48px; border: 0; padding: 7px 16px; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 2px; background: {{st.bg}}; box-shadow: {{st.sh}}; position: relative; z-index: {{st.z}}; width: 216px"><span style="font-size: 15px; font-weight: {{st.fw}}; color: {{st.labelC}};">{{st.label}}</span><span style="font-size: 12px; color: {{st.subC}};">{{st.sub}}</span></button>
+        </sc-for>
+      </nav>
+
+      <div style="flex: 999 1 480px; min-width: 0; border-radius: 4px; box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2); overflow: hidden;">
+
+        <sc-if value="{{isDetails}}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="height: 48px; box-sizing: border-box; padding: 0 18px; background: #F6F6F6; display: flex; align-items: center; font-size: 18px; font-weight: 400; color: rgba(0,0,0,0.54);">Details</div>
+            <div style="padding: 20px 18px 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; align-items: start;">
+              <div style="display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #C9CED1; padding-bottom: 6px;"><span style="font-size: 12px; color: #5F5F5F;">Name *</span><span style="font-size: 14px;">Work Satisfaction</span></div>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <span style="font-size: 12px; color: #5F5F5F;">Status</span>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <button type="button" aria-label="Active" aria-pressed="{{active}}" onClick="{{toggleActive}}" style="position: relative; width: 36px; height: 20px; border: 0; background: transparent; padding: 0; cursor: pointer;"><span style="position: absolute; left: 4px; top: 5px; width: 28px; height: 10px; border-radius: 5px; background: {{tgMain.track}};"></span><span style="position: absolute; top: 2px; left: {{tgMain.left}}; width: 16px; height: 16px; border-radius: 50%; background: {{tgMain.knob}}; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span></button>
+                  <span style="font-size: 14px;">{{badge.label}}</span>
+                </div>
+                <span style="font-size: 12px; color: #5F5F5F; line-height: 17px;">While inactive, schedules and event triggers are paused and no surveys go out automatically.</span>
+              </div>
+              <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px;">
+                <span style="font-size: 12px; color: #5F5F5F;">Description</span>
+                <div style="min-height: 64px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #C9CED1; border-radius: 4px; color: #767676; font-size: 14px;">Add a short description (optional)</div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <span style="font-size: 12px; color: #5F5F5F;">Responses close after</span>
+                <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 64px; box-sizing: border-box; border-bottom: 1px solid #C9CED1; padding-bottom: 6px; font-size: 14px;">10</span><span style="font-size: 14px;">days</span></div>
+                <span style="font-size: 12px; color: #5F5F5F;">After this, unanswered surveys expire.</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <sc-if value="{{subjEditable}}" hint-placeholder-val="{{ true }}"><label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; color: #5F5F5F;">Subject *</span><select value="{{subject}}" onChange="{{setSubject}}" style="height: 34px; border: 0; border-bottom: 1px solid #A8B0B5; border-radius: 0; background: transparent; font-family: inherit; font-size: 14px; color: #111111;"><option value="Store">Store</option><option value="Work Order">Work Order</option><option value="Assignment">Assignment</option><option value="Visit">Visit</option><option value="Asset">Asset</option></select></label></sc-if>
+                <sc-if value="{{subjLocked}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; color: #5F5F5F;">Subject</span><div style="height: 34px; box-sizing: border-box; border-bottom: 1px dotted #A8B0B5; display: flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(17,17,17,0.6);"><span style="flex: 1;">{{subject}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A919C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Locked"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></div></div></sc-if>
+                <span style="font-size: 12px; color: #5F5F5F;">{{subjectHint}}</span>
+                <sc-if value="{{subjLocked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #5F5F5F;">Locked because this survey already has responses. To use a different subject, create a new template.</span></sc-if>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <span id="aud-lbl-d" style="font-size: 12px; color: #5F5F5F;">Who fills it in? *</span>
+                <div role="group" aria-labelledby="aud-lbl-d" style="display: flex; flex-direction: column; gap: 10px;">
+                  <sc-for list="{{audOpts}}" as="ao" hint-placeholder-count="3">
+                    <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;"><input type="checkbox" checked="{{ao.on}}" onChange="{{ao.toggle}}" style="width: 18px; height: 18px; margin: 0; accent-color: #21B8BF; flex-shrink: 0;"><span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 14px; color: #111111;">{{ao.label}}</span><span style="font-size: 12px; color: #5F5F5F;">{{ao.hint}}</span></span></label>
+                  </sc-for>
+                </div>
+                <sc-if value="{{audErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; color: #C62828;">Choose at least one</span></sc-if>
+              </div>
+            </div>
+            <div style="margin: 0 18px 22px; padding-top: 14px; border-top: 1px solid #EEF1F2; display: flex;">
+              <button type="button" onClick="{{openDelTpl}}" style="height: 34px; padding: 0 12px; border: 0; border-radius: 2px; background: transparent; text-transform: uppercase; color: #F44336; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F44336" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg>Delete this template</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isQuestions}}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="height: 48px; box-sizing: border-box; padding: 0 12px 0 18px; background: #F6F6F6; display: flex; align-items: center; gap: 10px;">
+              <span style="flex-grow: 1; font-size: 18px; font-weight: 400; color: rgba(0,0,0,0.54);">Questions <span style="font-weight: 400;">({{qCount}})</span></span>
+              <button type="button" onClick="{{openQ}}" style="height: 32px; box-sizing: border-box; padding: 0 12px; border: 0; border-radius: 2px; background: transparent; color: #2381BF; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2381BF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add question</button>
+            </div>
+            <div style="padding: 10px 18px; font-size: 12px; color: #5F5F5F; display: flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#5F5F5F" aria-hidden="true"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg>Drag to reorder. Recipients see questions in this order.</div>
+            <div style="overflow-x: auto;">
+              <div style="min-width: 760px;">
+                <div style="display: flex; align-items: center; height: 38px; background: #F6F6F6; border-top: 1px solid #E6E6E6; border-bottom: 1px solid #E6E6E6; font-size: 13px; font-weight: 400; color: rgba(17,17,17,0.54);">
+                  <div style="width: 32px; flex-shrink: 0;"></div>
+                  <div style="width: 28px; flex-shrink: 0;">#</div>
+                  <div style="flex: 1 1 0; min-width: 220px; padding-right: 16px;">Question</div>
+                  <div style="width: 150px; flex-shrink: 0;">Type</div>
+                  <div style="width: 64px; flex-shrink: 0; text-align: center;">Required</div>
+                  <div style="width: 72px; flex-shrink: 0; text-align: center; line-height: 16px;">Docs allowed</div>
+                  <div style="width: 72px; flex-shrink: 0; text-align: center; line-height: 16px;">Docs required</div>
+                  <div style="width: 112px; flex-shrink: 0;"></div>
+                </div>
+                <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+                  <div draggable="true" onDragStart="{{r.start}}" onDragOver="{{r.over}}" onDrop="{{r.drop}}" onDragEnd="{{r.end}}" style="display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid #EEF1F2; background: {{r.bg}}; opacity: {{r.op}}; box-shadow: {{r.ind}};">
+                    <div style="width: 32px; flex-shrink: 0; display: flex; justify-content: center; cursor: grab;" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="#8A8F93"><circle cx="9" cy="6" r="1.7"></circle><circle cx="15" cy="6" r="1.7"></circle><circle cx="9" cy="12" r="1.7"></circle><circle cx="15" cy="12" r="1.7"></circle><circle cx="9" cy="18" r="1.7"></circle><circle cx="15" cy="18" r="1.7"></circle></svg></div>
+                    <div style="width: 28px; flex-shrink: 0; color: #5F5F5F;">{{r.pos}}</div>
+                    <div style="flex: 1 1 0; min-width: 220px; padding-right: 16px; font-size: 14px;">{{r.text}}</div>
+                    <div style="width: 150px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 0;"><span style="display: inline-block; padding: 3px 8px; border-radius: 3px; background: #E1E9ED; box-shadow: 1px 1px 1px #263238; font-size: 12px; color: #343434;">{{r.type}}</span></div>
+                    <div style="width: 64px; flex-shrink: 0; text-align: center; color: {{r.reqC}};">{{r.req}}</div>
+                    <div style="width: 72px; flex-shrink: 0; text-align: center; line-height: 16px; color: {{r.docC}};">{{r.doc}}</div>
+                    <div style="width: 72px; flex-shrink: 0; text-align: center; line-height: 16px; color: {{r.docReqC}};">{{r.docReq}}</div>
+                    <div style="width: 112px; flex-shrink: 0; display: flex; justify-content: flex-end; padding-right: 8px;">
+                      <button type="button" aria-label="Move up" onClick="{{r.up}}" style="width: 28px; height: 28px; border: 0; background: transparent; padding: 0; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5F5F5F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button>
+                      <button type="button" aria-label="Move down" onClick="{{r.down}}" style="width: 28px; height: 28px; border: 0; background: transparent; padding: 0; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5F5F5F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+                      <button type="button" aria-label="Edit question" onClick="{{openQ}}" style="width: 28px; height: 28px; border: 0; background: transparent; padding: 0; cursor: pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5F5F5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button>
+                      <button type="button" aria-label="Delete question" style="width: 28px; height: 28px; border: 0; background: transparent; padding: 0; cursor: pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5F5F5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isRules}}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="height: 48px; box-sizing: border-box; padding: 0 12px 0 18px; background: #F6F6F6; display: flex; align-items: center; gap: 10px;">
+              <span style="flex-grow: 1; font-size: 18px; font-weight: 400; color: rgba(0,0,0,0.54);">Sending rules <span style="font-weight: 400;">({{ruleCount}})</span></span>
+            </div>
+            <sc-if value="{{noRules}}" hint-placeholder-val="{{ true }}">
+              <div style="padding: 24px 18px 32px; display: flex; flex-direction: column; gap: 16px;">
+                <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 16px; font-weight: 500;">How should this survey go out?</span><span style="color: #5F5F5F;">Add one or both. Nothing sends until there's a rule and the survey is active.</span></div>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+                  <button type="button" onClick="{{openSchedule}}" style="border: 1px solid #E2E2E2; border-radius: 4px; background: #FFFFFF; padding: 18px; text-align: left; cursor: pointer; display: flex; align-items: flex-start; gap: 14px; font-family: inherit; color: #343434;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#21B8BF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1"></rect><path d="M4 10h16M8 3v4M16 3v4"></path></svg>
+                    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 15px; font-weight: 500;">On a schedule</span><span style="font-size: 13px; color: #4A4A4A; line-height: 18px;">Send on a repeating schedule, e.g. every Monday to all store managers.</span></span>
+                    <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#8A919C" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="align-self: center;"><path d="M2 2l6 6-6 6"></path></svg>
+                  </button>
+                  <button type="button" onClick="{{openEvent}}" style="border: 1px solid #E2E2E2; border-radius: 4px; background: #FFFFFF; padding: 18px; text-align: left; cursor: pointer; display: flex; align-items: flex-start; gap: 14px; font-family: inherit; color: #343434;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#21B8BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z"></path></svg>
+                    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 15px; font-weight: 500;">When something happens</span><span style="font-size: 13px; color: #4A4A4A; line-height: 18px;">Send automatically after an event, e.g. when a work order is completed.</span></span>
+                    <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#8A919C" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="align-self: center;"><path d="M2 2l6 6-6 6"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{hasRules}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column;">
+                <div style="overflow-x: auto;">
+                  <div style="min-width: 680px;">
+                    <div style="display: flex; align-items: center; height: 38px; padding: 0 18px; background: #F6F6F6; border-bottom: 1px solid #E6E6E6; font-size: 13px; font-weight: 400; color: rgba(17,17,17,0.54); gap: 12px;">
+                      <div style="width: 96px; flex-shrink: 0;">Type</div>
+                      <div style="flex: 1 1 0; min-width: 0;">Rule</div>
+                      <div style="width: 130px; flex-shrink: 0;">Recipients</div>
+                      <div style="width: 100px; flex-shrink: 0;">Next send</div>
+                      <div style="width: 52px; flex-shrink: 0;">Active</div>
+                      <div style="width: 72px; flex-shrink: 0;"></div>
+                    </div>
+                    <sc-for list="{{rules}}" as="ru" hint-placeholder-count="1">
+                      <div style="display: flex; align-items: center; min-height: 56px; padding: 0 18px; gap: 12px; border-bottom: 1px solid #EEF1F2;">
+                        <div style="width: 96px; flex-shrink: 0;"><span style="padding: 3px 8px; border-radius: 3px; background: #E1E9ED; color: #343434; box-shadow: 1px 1px 1px #263238; font-size: 12px;">{{ru.type}}</span></div>
+                        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 14px;">{{ru.name}}</span><span style="font-size: 12px; color: #5F5F5F;">{{ru.detail}}</span></div>
+                        <div style="width: 130px; flex-shrink: 0;">{{ru.recipients}}</div>
+                        <div style="width: 100px; flex-shrink: 0;">{{ru.next}}</div>
+                        <div style="width: 52px; flex-shrink: 0; color: #2E7D32;">On</div>
+                        <div style="width: 72px; flex-shrink: 0; display: flex; justify-content: flex-end; gap: 4px;">
+                          <button type="button" aria-label="Edit {{ru.name}}" title="Edit" onClick="{{ru.edit}}" style="width: 30px; height: 30px; border: 0; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#21B8BF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button>
+                          <button type="button" aria-label="Delete {{ru.name}}" title="Delete" onClick="{{ru.del}}" style="width: 30px; height: 30px; border: 0; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F44336" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg></button>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 8px;">
+                  <button type="button" onClick="{{openSchedule}}" style="height: 34px; padding: 0 14px; border: 0; border-radius: 2px; background: transparent; text-transform: uppercase; color: #111111; font-size: 13px; font-weight: 500; cursor: pointer;">+ Add schedule</button>
+                  <button type="button" onClick="{{openEvent}}" style="height: 34px; padding: 0 14px; border: 0; border-radius: 2px; background: transparent; text-transform: uppercase; color: #111111; font-size: 13px; font-weight: 500; cursor: pointer;">+ Add event trigger</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isResponsesEmpty}}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="height: 48px; box-sizing: border-box; padding: 0 18px; background: #F6F6F6; display: flex; align-items: center; font-size: 18px; font-weight: 400; color: rgba(0,0,0,0.54);">Responses</div>
+            <div style="padding: 16px 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;">
+              <div style="border-radius: 4px; box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #5F5F5F;">Sent</span><span style="font-size: 22px; font-weight: 500;">0</span></div>
+              <div style="border-radius: 4px; box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #5F5F5F;">Opened</span><span style="font-size: 22px; font-weight: 500;">0</span></div>
+              <div style="border-radius: 4px; box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #5F5F5F;">Completed</span><span style="font-size: 22px; font-weight: 500;">0</span></div>
+              <div style="border-radius: 4px; box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #5F5F5F;">Response rate</span><span style="font-size: 22px; font-weight: 500;">—</span></div>
+            </div>
+            <div style="padding: 0 18px;"><div style="display: flex; align-items: center; height: 38px; background: #F6F6F6; border: 1px solid #E6E6E6; font-size: 13px; font-weight: 400; color: rgba(17,17,17,0.54); padding: 0 12px; gap: 12px;"><span style="flex: 1 1 0;">Recipient</span><span style="flex: 1 1 0;">Store</span><span style="width: 90px;">Status</span><span style="width: 90px;">Sent</span><span style="width: 90px;">Completed</span></div></div>
+            <div style="padding: 40px 18px 48px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#8A8F93" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"></path><path d="M8 9h8M8 12h5"></path></svg>
+              <span style="font-size: 15px; font-weight: 500;">No responses yet</span>
+              <span style="color: #5F5F5F; max-width: 380px; line-height: 18px;">{{emptyHint}}</span>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isResponsesFilled}}" hint-placeholder-val="{{ false }}">
+          <div style="background: #F6F6F6; padding: 16px;">
+            <dc-import name="Results" embedded="{{ true }}" hint-size="100%,1700px"></dc-import>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{previewOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 6; background: rgba(0,0,0,0.45); display: flex; justify-content: center; align-items: flex-start; padding-top: 90px;">
+      <div role="dialog" aria-label="Survey preview" style="width: 560px; max-width: calc(100% - 32px); max-height: 980px; display: flex; flex-direction: column; background: #FFFFFF; box-shadow: 0 11px 15px -7px rgba(0,0,0,0.2), 0 24px 38px 3px rgba(0,0,0,0.14), 0 9px 46px 8px rgba(0,0,0,0.12);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 8px 8px 16px;">
+          <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 18px; font-weight: 600; color: #111111;">Preview: Work Satisfaction</span><span style="font-size: 13px; color: rgba(17,17,17,0.54);">What recipients see. Answers here aren't saved.</span></div>
+          <button type="button" aria-label="Close preview" onClick="{{closePreview}}" style="width: 36px; height: 36px; border: 0; background: transparent; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6F7271" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+        </div>
+        <div style="overflow-y: auto; padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 14px; background: #F6F6F6;">
+          <sc-for list="{{previewQs}}" as="pq" hint-placeholder-count="5">
+            <div style="background: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">
+              <span style="font-size: 12px; color: rgba(17,17,17,0.54);">Question {{pq.n}} of {{pq.total}}</span>
+              <span style="font-size: 15px; font-weight: 500; color: #343434;">{{pq.text}}<sc-if value="{{pq.req}}" hint-placeholder-val="{{ false }}"><span style="color: #F44336;"> *</span></sc-if></span>
+              <sc-if value="{{pq.isTwo}}" hint-placeholder-val="{{ true }}">
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;"><button type="button" style="height: 40px; border: 1px solid #E2E2E2; background: #FFFFFF; font-size: 14px; cursor: pointer;">{{pq.a}}</button><button type="button" style="height: 40px; border: 1px solid #E2E2E2; background: #FFFFFF; font-size: 14px; cursor: pointer;">{{pq.b}}</button></div>
+              </sc-if>
+              <sc-if value="{{pq.isMC}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px;"><label style="display: flex; align-items: center; gap: 10px;"><input type="radio" name="pv-{{pq.n}}">Excellent</label><label style="display: flex; align-items: center; gap: 10px;"><input type="radio" name="pv-{{pq.n}}">Good</label><label style="display: flex; align-items: center; gap: 10px;"><input type="radio" name="pv-{{pq.n}}">Fair</label><label style="display: flex; align-items: center; gap: 10px;"><input type="radio" name="pv-{{pq.n}}">Poor</label></div>
+              </sc-if>
+              <sc-if value="{{pq.isText}}" hint-placeholder-val="{{ false }}">
+                <textarea rows="3" aria-label="Answer" placeholder="Type your answer" style="resize: none; border: 0; border-bottom: 1px solid #E2E2E2; padding: 4px 0; font-family: inherit; font-size: 13px;"></textarea>
+              </sc-if>
+              <sc-if value="{{pq.doc}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #2381BF;">+ Attach a photo or file</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 4px; padding: 8px;">
+          <button type="button" onClick="{{closePreview}}" style="padding: 8px 16px; border: 0; border-radius: 2px; background: transparent; color: #343434; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Close</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{actOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 6; background: rgba(0,0,0,0.45); display: flex; justify-content: center; align-items: flex-start; padding-top: 200px;">
+      <div role="dialog" aria-label="Activate this survey to send it" style="width: 440px; max-width: calc(100% - 32px); background: #FFFFFF; box-shadow: 0 11px 15px -7px rgba(0,0,0,0.2), 0 24px 38px 3px rgba(0,0,0,0.14), 0 9px 46px 8px rgba(0,0,0,0.12);">
+        <div style="padding: 16px 16px 0; font-size: 18px; font-weight: 600; color: #111111;">Activate this survey to send it</div>
+        <div style="padding: 12px 16px 16px; font-size: 14px; line-height: 20px; color: rgba(17,17,17,0.6);">Inactive surveys can't be sent. Activate it first, then send a copy. Activating also starts its schedules and event triggers.</div>
+        <div style="display: flex; justify-content: flex-end; gap: 4px; padding: 8px;">
+          <button type="button" onClick="{{closeAct}}" style="padding: 8px 16px; border: 0; border-radius: 2px; background: transparent; color: #343434; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Cancel</button>
+          <button type="button" onClick="{{activateToSend}}" style="padding: 8px 16px; border: 0; border-radius: 2px; background: #21B8BF; color: #FFFFFF; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Activate</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{sendOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 6; background: rgba(0,0,0,0.45); display: flex; justify-content: center; align-items: flex-start; padding-top: 200px;">
+      <div role="dialog" aria-label="Send survey now" style="width: 460px; max-width: calc(100% - 32px); background: #FFFFFF; box-shadow: 0 11px 15px -7px rgba(0,0,0,0.2), 0 24px 38px 3px rgba(0,0,0,0.14), 0 9px 46px 8px rgba(0,0,0,0.12);">
+        <div style="padding: 16px 16px 0; font-size: 18px; font-weight: 600; color: #111111;">Send this survey now</div>
+        <div style="padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; color: rgba(17,17,17,0.6);">
+          <span>Sends one copy right away to the people you add. It doesn't change your sending rules.</span>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <span style="font-size: 12px; color: rgba(17,17,17,0.54);">Deliver as</span>
+            <div role="group" aria-label="Deliver as" style="display: flex; flex-wrap: wrap; gap: 16px;">
+              <sc-for list="{{sdOpts}}" as="dv" hint-placeholder-count="3">
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #111111; cursor: pointer;"><input type="checkbox" checked="{{dv.on}}" onChange="{{dv.toggle}}" style="width: 16px; height: 16px; margin: 0; accent-color: #21B8BF;">{{dv.label}}</label>
+              </sc-for>
+            </div>
+            <span style="font-size: 12px; color: rgba(17,17,17,0.54);">Recipients added by email address always get an email.</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <sc-for list="{{sendList}}" as="em" hint-placeholder-count="0">
+              <span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #D3D8DF; border-radius: 14px; background: #FFFFFF; padding: 3px 4px 3px 12px; font-size: 13px; color: #1F262E;">{{em.label}}<button type="button" aria-label="Remove {{em.label}}" onClick="{{em.remove}}" style="width: 20px; height: 20px; border: 0; background: transparent; padding: 0; cursor: pointer;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#8A919C" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></span>
+            </sc-for>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 8px;">
+            <label style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 12px; color: rgba(17,17,17,0.54);">Recipient email</span><input type="email" value="{{sendEmail}}" onChange="{{setSendEmail}}" placeholder="name@company.com" style="border: 0; border-bottom: {{sendLine}}; padding: 4px 0; font-family: inherit; font-size: 13px; color: #111111; outline: none;"></label>
+            <button type="button" onClick="{{addSendEmail}}" style="padding: 8px 16px; border: 0; border-radius: 2px; background: transparent; color: #343434; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Add</button>
+          </div>
+          <sc-if value="{{hasSendErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; color: #C62828;">{{sendErr}}</span></sc-if>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 4px; padding: 8px;">
+          <button type="button" onClick="{{closeSend}}" style="padding: 8px 16px; border: 0; border-radius: 2px; background: transparent; color: #343434; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Cancel</button>
+          <button type="button" onClick="{{doSend}}" style="padding: 8px 16px; border: 0; border-radius: 2px; background: #21B8BF; color: #FFFFFF; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Send</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 7; background: #323232; color: #FFFFFF; padding: 14px 24px; font-size: 14px; box-shadow: 0 3px 5px rgba(0,0,0,0.3);">{{toast}}</div>
+  </sc-if>
+
+  <sc-if value="{{delTplOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 6; background: rgba(0,0,0,0.45); display: flex; justify-content: center; align-items: flex-start; padding-top: 220px;">
+      <div role="dialog" aria-label="Delete survey template" style="width: 440px; max-width: calc(100% - 32px); background: #FFFFFF; box-shadow: 0 11px 15px -7px rgba(0,0,0,0.2), 0 24px 38px 3px rgba(0,0,0,0.14), 0 9px 46px 8px rgba(0,0,0,0.12);">
+        <div style="padding: 16px 16px 0; font-size: 18px; font-weight: 600; color: #111111;">Delete “Work Satisfaction”?</div>
+        <div style="padding: 12px 16px 16px; font-size: 14px; line-height: 20px; color: rgba(17,17,17,0.6);">{{delTplBody}} This can't be undone.</div>
+        <div style="display: flex; justify-content: flex-end; gap: 4px; padding: 8px;">
+          <button type="button" onClick="{{closeDelTpl}}" style="padding: 8px 16px; border: 0; border-radius: 2px; background: transparent; color: #343434; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Cancel</button>
+          <a href="TemplatesList.dc.html" style="padding: 8px 16px; border-radius: 2px; background: #F44336; color: #FFFFFF; font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none;">Delete template</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{delOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 6; background: rgba(0,0,0,0.45); display: flex; justify-content: center; align-items: flex-start; padding-top: 220px;">
+      <div role="dialog" aria-label="Delete sending rule" style="width: 420px; max-width: calc(100% - 32px); background: #FFFFFF; box-shadow: 0 11px 15px -7px rgba(0,0,0,0.2), 0 24px 38px 3px rgba(0,0,0,0.14), 0 9px 46px 8px rgba(0,0,0,0.12);">
+        <div style="padding: 16px 16px 0; font-size: 18px; font-weight: 600; color: #111111;">Delete this sending rule?</div>
+        <div style="padding: 12px 16px 16px; font-size: 14px; line-height: 20px; color: rgba(17,17,17,0.6);">“{{delName}}” will stop sending. Surveys already sent and their responses are kept.{{delExtra}}</div>
+        <div style="display: flex; justify-content: flex-end; gap: 4px; padding: 8px;">
+          <button type="button" onClick="{{cancelDel}}" style="padding: 8px 16px; border: 0; border-radius: 2px; background: transparent; color: #343434; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Cancel</button>
+          <button type="button" onClick="{{confirmDel}}" style="padding: 8px 16px; border: 0; border-radius: 2px; background: #F44336; color: #FFFFFF; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Delete</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{checkOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 6; background: rgba(0,0,0,0.45); display: flex; justify-content: center; align-items: flex-start; padding-top: 200px;">
+      <div role="dialog" aria-label="{{checkTitle}}" style="width: 460px; max-width: calc(100% - 32px); background: #FFFFFF; box-shadow: 0 11px 15px -7px rgba(0,0,0,0.2), 0 24px 38px 3px rgba(0,0,0,0.14), 0 9px 46px 8px rgba(0,0,0,0.12);">
+        <div style="padding: 16px 16px 0; font-size: 18px; font-weight: 600; line-height: 24px; color: #111111;">{{checkTitle}}</div>
+        <div style="padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 20px; color: rgba(17,17,17,0.6);">
+          <span>{{checkBody}}</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; color: #343434;">
+            <sc-for list="{{checks}}" as="ck" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{ck.bg}};"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ck.icon}}"></path></svg></span><span>{{ck.label}}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; padding: 8px;">
+          <button type="button" onClick="{{closeCheck}}" style="padding: 8px 16px; border: 0; border-radius: 2px; background: transparent; color: #343434; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Cancel</button>
+          <button type="button" onClick="{{activateAnyway}}" style="padding: 8px 16px; border: 0; border-radius: 2px; background: transparent; color: #343434; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Activate anyway</button>
+          <button type="button" onClick="{{checkFix}}" style="padding: 8px 16px; border: 0; border-radius: 2px; background: #21B8BF; color: #FFFFFF; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">{{checkFixLabel}}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{qOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 5; display: flex; justify-content: center; align-items: flex-start; padding-top: 130px; background: rgba(0,0,0,0.45);">
+      <dc-import name="QuestionForm" embedded="{{ true }}" on-close="{{closeQ}}" hint-size="1060px,800px"></dc-import>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{panelOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4);"></div>
+    <div role="dialog" aria-label="{{panelTitle}}" style="position: absolute; top: 0; right: 0; bottom: 0; width: 400px; max-width: 100%; background: #FFFFFF; box-shadow: -4px 0 16px rgba(0,0,0,0.3); display: flex; flex-direction: column;">
+      <div style="height: 56px; flex-shrink: 0; box-sizing: border-box; padding: 0 8px 0 18px; background: #F6F6F6; display: flex; align-items: center; justify-content: space-between;">
+        <span style="font-size: 18px; font-weight: 500; color: #343434;">{{panelTitle}}</span>
+        <button type="button" aria-label="Close" onClick="{{closePanel}}" style="width: 40px; height: 40px; border: 0; background: transparent; padding: 0; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#343434" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+      </div>
+      <div style="flex-grow: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 20px;">
+        <div role="tablist" aria-label="Rule type" style="margin: -18px -18px 0; padding: 0 8px; display: flex; gap: 2px; background: #F6F6F6; border-bottom: 1px solid #E2E2E2;">
+          <button type="button" role="tab" aria-selected="{{isSched}}" onClick="{{openSchedule}}" style="height: 46px; padding: 0 16px; border: 0; border-bottom: 4px solid {{segS.line}}; border-radius: 0; background: transparent; font-size: 14px; font-weight: 600; color: #343434; outline-offset: -3px; cursor: pointer;">On a schedule</button>
+          <button type="button" role="tab" aria-selected="{{isEvent}}" onClick="{{openEvent}}" style="height: 46px; padding: 0 16px; border: 0; border-bottom: 4px solid {{segE.line}}; border-radius: 0; background: transparent; font-size: 14px; font-weight: 600; color: #343434; outline-offset: -3px; cursor: pointer;">When something happens</button>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; color: #5F5F5F;">Rule name *</span><input type="text" placeholder="{{namePh}}" style="height: 34px; border: 0; border-bottom: 1px solid #A8B0B5; font-size: 14px; outline-offset: 2px;"></label>
+
+        <sc-if value="{{isEvent}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; color: #5F5F5F;">Send when… *</span><select value="{{evWhen}}" onChange="{{setEvWhen}}" style="height: 34px; border: 0; border-bottom: 1px solid #A8B0B5; border-radius: 0; background: transparent; font-family: inherit; font-size: 14px; color: #111111;"><optgroup label="Work order"><option value="Work order completed">Work order completed</option><option value="Work order closed">Work order closed</option><option value="Work order created">Work order created</option><option value="Work order put on hold">Work order put on hold</option></optgroup><optgroup label="Visit"><option value="Visit checked out">Visit checked out</option><option value="Visit checked in">Visit checked in</option></optgroup><optgroup label="Proposal"><option value="Proposal approved">Proposal approved</option><option value="Proposal rejected">Proposal rejected</option></optgroup></select><span style="font-size: 12px; color: #5F5F5F;">The event that triggers this survey.</span></label>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;"><span style="font-size: 14px;">Only send once per store</span><button type="button" aria-label="Only send once per store" aria-pressed="{{tgOnce.on}}" onClick="{{tgOnce.click}}" style="position: relative; width: 36px; height: 20px; border: 0; background: transparent; padding: 0; cursor: pointer;"><span style="position: absolute; left: 4px; top: 5px; width: 28px; height: 10px; border-radius: 5px; background: {{tgOnce.track}};"></span><span style="position: absolute; top: 2px; left: {{tgOnce.left}}; width: 16px; height: 16px; border-radius: 50%; background: {{tgOnce.knob}}; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span></button></div>
+            <div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; color: #5F5F5F;">Minimum days between surveys</span><div style="display: flex; align-items: center; gap: 8px;"><span style="width: 64px; box-sizing: border-box; border-bottom: 1px solid #A8B0B5; padding-bottom: 6px; font-size: 14px;">30</span><span>days</span></div><span style="font-size: 12px; color: #5F5F5F;">Stops the same person getting this survey too often.</span></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{isSched}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; color: #5F5F5F;">Repeats *</span><button type="button" style="height: 34px; border: 0; border-bottom: 1px solid #A8B0B5; background: transparent; padding: 0 4px 0 0; display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: #111111; cursor: pointer;"><span>Every Monday · 9:00 AM</span><svg width="10" height="6" viewBox="0 0 10 6" fill="#5F5F5F" aria-hidden="true"><path d="M0 0h10L5 6z"></path></svg></button></div>
+            <div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; color: #5F5F5F;">Send for each</span><button type="button" style="height: 34px; border: 0; border-bottom: 1px solid #A8B0B5; background: transparent; padding: 0 4px 0 0; display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: #111111; cursor: pointer;"><span>Store</span><svg width="10" height="6" viewBox="0 0 10 6" fill="#5F5F5F" aria-hidden="true"><path d="M0 0h10L5 6z"></path></svg></button></div>
+          </div>
+        </sc-if>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 4px; border-top: 1px solid #EEF1F2;">
+          <span style="font-size: 14px; font-weight: 500; padding-top: 12px;">Recipients ({{recipCount}})</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <sc-if value="{{noRecips}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-style: italic; color: #8A919C;">No recipients yet</span></sc-if>
+            <sc-for list="{{recips}}" as="rc" hint-placeholder-count="1">
+              <span style="height: 28px; box-sizing: border-box; padding: 0 4px 0 10px; border-radius: 14px; border: 1px solid #D3D8DF; background: #FFFFFF; color: #1F262E; font-size: 13px; display: flex; align-items: center; gap: 4px;">{{rc.label}}<button type="button" aria-label="Remove {{rc.label}}" onClick="{{rc.remove}}" style="width: 22px; height: 22px; border: 0; background: transparent; padding: 0; cursor: pointer;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#8A919C" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></span>
+            </sc-for>
+            <sc-if value="{{hasMoreRecips}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{toggleRecips}}" style="height: 28px; box-sizing: border-box; padding: 0 12px; border-radius: 14px; border: 1px dashed #8A919C; background: #FFFFFF; color: #343434; font-size: 13px; cursor: pointer;">{{moreRecipsLabel}}</button></sc-if>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 8px;">
+            <label style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #5F5F5F;">By relation</span><select aria-label="By relation" value="{{relSel}}" onChange="{{setRelSel}}" style="height: 32px; border: 0; border-bottom: 1px solid #A8B0B5; border-radius: 0; background: transparent; font-family: inherit; font-size: 14px; color: #111111;"><option value="Store Managers">Store Managers</option><option value="District Managers">District Managers</option><option value="Regional FMs">Regional FMs</option><option value="Requester">Requester</option><option value="Assigned technician">Assigned technician</option></select></label>
+            <button type="button" onClick="{{addRel}}" style="height: 32px; padding: 0 12px; border: 0; border-radius: 2px; background: transparent; text-transform: uppercase; font-size: 13px; font-weight: 500; cursor: pointer;">Add</button>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 8px;">
+            <label style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #5F5F5F;">Or by email</span><input type="email" placeholder="name@company.com" value="{{ruleEmail}}" onChange="{{setRuleEmail}}" style="height: 32px; border: 0; border-bottom: {{ruleEmailLine}}; font-size: 14px; outline: none;"></label>
+            <button type="button" onClick="{{addRuleEmail}}" style="height: 32px; padding: 0 12px; border: 0; border-radius: 2px; background: transparent; text-transform: uppercase; font-size: 13px; font-weight: 500; cursor: pointer;">Add</button>
+          </div>
+          <sc-if value="{{hasRecipErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; color: #C62828;">{{recipErr}}</span></sc-if>
+          <span style="font-size: 12px; color: #5F5F5F; line-height: 17px;">A role like Store Managers can include several people, so one rule may send several surveys.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #EEF1F2;">
+          <span style="font-size: 14px; font-weight: 500;">Deliver as</span>
+          <div role="group" aria-label="Deliver as" style="display: flex; flex-direction: column; gap: 8px;">
+            <sc-for list="{{dlOpts}}" as="dv" hint-placeholder-count="3">
+              <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #111111; cursor: pointer;"><input type="checkbox" checked="{{dv.on}}" onChange="{{dv.toggle}}" style="width: 16px; height: 16px; margin: 0; accent-color: #21B8BF;"><span>{{dv.label}}</span></label>
+            </sc-for>
+          </div>
+          <span style="font-size: 12px; color: #5F5F5F; line-height: 17px;">Pick one or more. Recipients added by email address always get an email; In Fexa needs a Fexa login, like a role.</span>
+        </div>
+      </div>
+      <div style="flex-shrink: 0; display: flex; flex-direction: column;">
+        <a href="Triggers.dc.html" style="padding: 10px 18px; font-size: 13px;">More options: conditions, delay, limits</a>
+        <button type="button" onClick="{{closePanel}}" style="width: 100%; padding: 12px 16px; border: 0; border-radius: 0; background: #F44336; color: #FFFFFF; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Cancel</button>
+        <button type="button" onClick="{{createRule}}" style="width: 100%; padding: 12px 16px; border: 0; border-radius: 0; background: #21B8BF; color: #FFFFFF; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">{{createLabel}}</button>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"filled":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1170}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const f = !!props.filled;
+    this.state = {
+      section: f ? 'responses' : 'questions', active: f, panel: null, once: true, deliver: ['Email link'], sendDeliver: ['Email link'],
+      order: f ? ['q1', 'qA', 'q5', 'q2', 'qB', 'qC', 'qD', 'q4'] : ['q1', 'q2', 'q3', 'q5', 'q4'], dragId: null, overId: null,
+      rules: f ? [
+        { type: 'Event', name: 'After work order completes', detail: 'When: Work order completed · wait 1 day · max once per 30 days', recipients: 'Store Managers', next: 'On event' },
+        { type: 'Schedule', name: 'Monthly store check-in', detail: 'On the 1st of every month · 9:00 AM · for each store', recipients: 'Store Managers', next: 'Tue, Dec 1' }
+      ] : []
+    };
+  }
+  move(from, to) {
+    const order = this.state.order.slice();
+    if (to < 0 || to >= order.length || from === to) return;
+    order.splice(to, 0, order.splice(from, 1)[0]);
+    this.setState({ order });
+  }
+  tg(on, click) {
+    return { on, click, track: on ? 'rgba(144,164,174,0.5)' : 'rgba(0,0,0,0.26)', knob: on ? '#90A4AE' : '#FAFAFA', left: on ? '18px' : '2px' };
+  }
+  renderVals() {
+    const s = this.state;
+    const Q = {
+      q1: { text: 'Are you satisfied?', type: 'True or False', req: false, doc: false, docReq: false },
+      q2: { text: 'How would you rate the work completed?', type: 'Multiple Choice', req: true, doc: false, docReq: false },
+      q3: { text: 'Was the work finished on the scheduled day?', type: 'True or False', req: true, doc: false, docReq: false },
+      q4: { text: 'Anything else we should know?', type: 'Free Large Text', req: false, doc: true, docReq: false },
+      q5: { text: 'Technician left the work area clean', type: 'Pass or Fail', wo: 'Reactive', req: true, doc: false, docReq: false },
+      qA: { text: 'Technician arrived within the scheduled window', type: 'Pass or Fail', req: true, doc: false, docReq: false },
+      qB: { text: 'What did the technician work on?', type: 'Multiple Select', req: false, doc: false, docReq: false },
+      qC: { text: 'How many visits did it take to fix the issue?', type: 'Number Entry', req: false, doc: false, docReq: false },
+      qD: { text: 'When did you first report the issue?', type: 'Date Entry', req: false, doc: false, docReq: false }
+    };
+    const yn = (v) => (v ? '✓' : '—');
+    const ync = (v) => (v ? '#2E7D32' : '#8A8F93');
+    const fromIdx = s.order.indexOf(s.dragId);
+    const rows = s.order.map((id, i) => {
+      const q = Q[id];
+      const over = s.dragId && s.overId === id && s.dragId !== id;
+      return {
+        pos: i + 1, text: q.text, type: q.type,
+        isPF: q.type === 'Pass or Fail', woLabel: q.wo ? 'Creates a work order: ' + q.wo : "Doesn't create", woC: q.wo ? '#2E7D32' : '#8A919C',
+        req: yn(q.req), reqC: ync(q.req), doc: yn(q.doc), docC: ync(q.doc), docReq: yn(q.docReq), docReqC: ync(q.docReq),
+        bg: s.dragId === id ? '#F4F8F9' : '#FFFFFF',
+        op: s.dragId === id ? '0.5' : '1',
+        ind: over ? (fromIdx > i ? 'inset 0 3px 0 #1FB5C5' : 'inset 0 -3px 0 #1FB5C5') : 'none',
+        start: (e) => { try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); } catch (err) {} this.setState({ dragId: id }); },
+        over: (e) => { e.preventDefault(); if (this.state.overId !== id) this.setState({ overId: id }); },
+        drop: (e) => { e.preventDefault(); const from = this.state.order.indexOf(this.state.dragId); this.move(from, i); this.setState({ dragId: null, overId: null }); },
+        end: () => this.setState({ dragId: null, overId: null }),
+        up: () => this.move(i, i - 1),
+        down: () => this.move(i, i + 1)
+      };
+    });
+    const qCount = rows.length;
+    const ruleCount = s.rules.length;
+    const mk = (key, n, label, sub, done) => {
+      const cur = s.section === key;
+      return {
+        n, label, sub, done, notDone: !done, current: cur ? 'step' : 'false',
+        bg: cur ? '#89C826' : 'transparent',
+        sh: cur ? '0 2px 2px rgba(0,0,0,0.14), 0 3px 1px -2px rgba(0,0,0,0.12), 0 1px 5px rgba(0,0,0,0.2)' : 'none',
+        z: cur ? '1' : '0',
+        fw: cur ? '600' : '400',
+        labelC: cur ? '#FFFFFF' : '#111111',
+        subC: cur ? 'rgba(255,255,255,0.9)' : '#5F5F5F',
+        click: () => this.setState({ section: key })
+      };
+    };
+    const steps = [
+      mk('details', 1, 'Details', 'Name, expiry, status', true),
+      mk('questions', 2, 'Questions', qCount + (qCount === 1 ? ' question' : ' questions'), qCount > 0),
+      mk('rules', 3, 'Sending rules', ruleCount ? ruleCount + (ruleCount === 1 ? ' rule' : ' rules') : 'Not set up yet', ruleCount > 0),
+      mk('responses', 4, this.props.filled ? 'Results' : 'Responses', this.props.filled ? '12 responses' : '0 sent', !!this.props.filled)
+    ];
+    const isSched = s.panel === 'schedule';
+    const isEvent = s.panel === 'event';
+    const seg = (on) => ({ line: on ? '#89C826' : 'transparent' });
+    return {
+      nav: this.nav(), rows, qCount, steps, ruleCount,
+      active: s.active, inactive: !s.active,
+      tgMain: this.tg(s.active, null),
+      tgOnce: this.tg(s.once, () => this.setState({ once: !this.state.once })),
+      stLabelC: s.active ? '#2E7D32' : '#5F5F5F',
+      statusHint: s.active
+        ? (ruleCount ? 'Sending is on — ' + ruleCount + (ruleCount === 1 ? ' rule sends' : ' rules send') + ' surveys automatically.' : 'On, but nothing will send — there are no sending rules.')
+        : (ruleCount ? ruleCount + (ruleCount === 1 ? ' sending rule is' : ' sending rules are') + ' set up and paused. Turn this on to start sending.' : 'Off. Add a sending rule, then turn this on to start sending.'),
+      statusNeedsRules: ruleCount === 0,
+      ltLeft: s.active ? 'calc(50% + 4px)' : '4px',
+      ltInW: s.active ? '400' : '700', ltAcW: s.active ? '700' : '400',
+      ltInactivePressed: !s.active, ltActivePressed: s.active,
+      lblDeactivate: () => this.setState({ active: false }),
+      lblActivate: () => {
+        if (this.state.active) return;
+        const ok = this.state.order.length > 0 && this.state.rules.length > 0;
+        this.setState(ok ? { active: true } : { checkOpen: true });
+      },
+      delTplOpen: !!s.delTplOpen,
+      openDelTpl: () => this.setState({ delTplOpen: true }),
+      closeDelTpl: () => this.setState({ delTplOpen: false }),
+      delTplBody: (s.active ? 'It is active and will stop sending immediately. ' : '') + 'The template, its ' + qCount + ' questions and its ' + (ruleCount || 'sending') + ' rules will be deleted. Responses already collected stay in Response History.',
+      toggleActive: () => {
+        if (this.state.active) { this.setState({ active: false }); return; }
+        const ok = this.state.order.length > 0 && this.state.rules.length > 0;
+        this.setState(ok ? { active: true } : { checkOpen: true });
+      },
+      menuOpen: !!s.menuOpen,
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      menuLabel: s.active ? 'Deactivate' : 'Activate',
+      menuSub: s.active ? 'Stop sending this survey' : 'Start sending it to recipients',
+      menuAction: () => {
+        if (this.state.active) { this.setState({ active: false, menuOpen: false }); return; }
+        const ok = this.state.order.length > 0 && this.state.rules.length > 0;
+        this.setState(ok ? { active: true, menuOpen: false } : { checkOpen: true, menuOpen: false });
+      },
+      warnNoRules: s.active && ruleCount === 0,
+      checkOpen: !!s.checkOpen,
+      checkTitle: qCount === 0 ? 'Activate a survey with no questions?' : 'Activate without sending rules?',
+      checkBody: qCount === 0 ? 'Recipients would get an empty survey.' : 'It will be active, but nobody will receive it until it has a schedule or event trigger.',
+      checks: [
+        { label: qCount + (qCount === 1 ? ' question' : ' questions'), bg: qCount ? '#2E7D32' : '#F44336', icon: qCount ? 'M5 12l5 5 9-10' : 'M6 6l12 12M18 6L6 18' },
+        { label: ruleCount ? ruleCount + ' sending rule' + (ruleCount === 1 ? '' : 's') : 'No sending rules', bg: ruleCount ? '#2E7D32' : '#F44336', icon: ruleCount ? 'M5 12l5 5 9-10' : 'M6 6l12 12M18 6L6 18' }
+      ],
+      checkFixLabel: qCount === 0 ? 'Add questions' : 'Add sending rule',
+      checkFix: () => this.setState({ checkOpen: false, section: qCount === 0 ? 'questions' : 'rules' }),
+      closeCheck: () => this.setState({ checkOpen: false }),
+      activateAnyway: () => this.setState({ checkOpen: false, active: true }),
+      badge: s.active ? { label: 'Active', bg: '#2E7D32', c: '#FFFFFF', dot: '#FFFFFF' } : { label: 'Inactive', bg: '#5A7F93', c: '#FFFFFF', dot: '#FFFFFF' },
+      bannerHint: ruleCount ? 'Your sending rules are paused until you activate it.' : 'Add a sending rule, then activate it to start collecting responses.',
+      emptyHint: 'Responses appear here as soon as the first survey is completed.',
+      isDetails: s.section === 'details', isQuestions: s.section === 'questions', isRules: s.section === 'rules', isResponses: s.section === 'responses',
+      noRules: ruleCount === 0, hasRules: ruleCount > 0, rules: s.rules.map((r, i) => Object.assign({}, r, {
+        edit: () => this.setState({ panel: r.type === 'Event' ? 'event' : 'schedule', editIdx: i }),
+        del: () => this.setState({ delIdx: i })
+      })),
+      delOpen: s.delIdx !== undefined && s.delIdx !== null,
+      delName: s.delIdx !== undefined && s.delIdx !== null && s.rules[s.delIdx] ? s.rules[s.delIdx].name : '',
+      delExtra: s.active && ruleCount === 1 ? ' This is the last rule, so the survey will stop going out.' : '',
+      cancelDel: () => this.setState({ delIdx: null }),
+      confirmDel: () => this.setState({ rules: this.state.rules.filter((_, j) => j !== this.state.delIdx), delIdx: null, toastOn: true, toast: 'Sending rule deleted' }, () => { clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toastOn: false }), 2600); }),
+      goRules: () => this.setState({ section: 'rules' }),
+      panelOpen: !!s.panel, isSched, isEvent, segS: seg(isSched), segE: seg(isEvent),
+      panelTitle: (s.editIdx !== undefined && s.editIdx !== null ? 'Edit ' : 'New ') + (isEvent ? 'event trigger' : 'schedule'),
+      createLabel: s.editIdx !== undefined && s.editIdx !== null ? 'Save changes' : (isEvent ? 'Create trigger' : 'Create schedule'),
+      namePh: isEvent ? 'e.g. After work order completes' : 'e.g. Weekly store check-in',
+      openSchedule: () => this.setState({ panel: 'schedule' }),
+      openEvent: () => this.setState({ panel: 'event' }),
+      closePanel: () => this.setState({ panel: null, editIdx: null }),
+      recips: (s.recips || ['Store Managers']).slice(0, s.recipsOpen ? 9999 : 6).map((label) => ({ label, remove: () => this.setState({ recips: (this.state.recips || ['Store Managers']).filter((x) => x !== label), recipErr: '' }) })),
+      recipCount: String((s.recips || ['Store Managers']).length),
+      hasMoreRecips: (s.recips || ['Store Managers']).length > 6,
+      moreRecipsLabel: s.recipsOpen ? 'Show less' : '+' + ((s.recips || ['Store Managers']).length - 6) + ' more',
+      toggleRecips: () => this.setState({ recipsOpen: !this.state.recipsOpen }),
+      noRecips: (s.recips || ['Store Managers']).length === 0,
+      relSel: s.relSel || 'Store Managers',
+      setRelSel: (e) => this.setState({ relSel: e.target.value }),
+      addRel: () => {
+        const v = this.state.relSel || 'Store Managers';
+        const list = this.state.recips || ['Store Managers'];
+        if (list.indexOf(v) >= 0) { this.setState({ recipErr: v + ' is already a recipient' }); return; }
+        this.setState({ recips: list.concat([v]), recipErr: '' });
+      },
+      ruleEmail: s.ruleEmail || '',
+      setRuleEmail: (e) => this.setState({ ruleEmail: e.target.value, recipErr: '' }),
+      ruleEmailLine: s.recipErr && (s.ruleEmail || '').length ? '2px solid #C62828' : '1px solid #A8B0B5',
+      addRuleEmail: () => {
+        const v = (this.state.ruleEmail || '').trim();
+        const list = this.state.recips || ['Store Managers'];
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { this.setState({ recipErr: 'Enter a valid email address, e.g. name@company.com' }); return; }
+        if (list.indexOf(v) >= 0) { this.setState({ recipErr: v + ' is already a recipient' }); return; }
+        this.setState({ recips: list.concat([v]), ruleEmail: '', recipErr: '' });
+      },
+      recipErr: s.recipErr || '', hasRecipErr: !!s.recipErr,
+      dlOpts: ((key) => ['Email link', 'In Fexa', 'External App'].map((label) => { const cur = this.state[key] || []; const on = cur.indexOf(label) >= 0; return { label, on, toggle: () => { if (on && cur.length === 1) return; this.setState({ [key]: on ? cur.filter((x) => x !== label) : cur.concat([label]) }); } }; }))('deliver'),
+      evWhen: s.evWhen || 'Work order completed',
+      setEvWhen: (e) => this.setState({ evWhen: e.target.value }),
+      sdOpts: ((key) => ['Email link', 'In Fexa', 'External App'].map((label) => { const cur = this.state[key] || []; const on = cur.indexOf(label) >= 0; return { label, on, toggle: () => { if (on && cur.length === 1) return; this.setState({ [key]: on ? cur.filter((x) => x !== label) : cur.concat([label]) }); } }; }))('sendDeliver'),
+      qOpen: !!this.state.qOpen,
+      openQ: () => this.setState({ qOpen: true }),
+      closeQ: () => this.setState({ qOpen: false }),
+      isResponsesEmpty: s.section === 'responses' && !this.props.filled,
+      isResponsesFilled: s.section === 'responses' && !!this.props.filled,
+      previewOpen: !!s.previewOpen,
+      openPreview: () => this.setState({ previewOpen: true }),
+      closePreview: () => this.setState({ previewOpen: false }),
+      previewQs: s.order.map((id, i) => {
+        const q = Q[id];
+        const two = q.type === 'True or False' || q.type === 'Pass or Fail';
+        return { n: String(i + 1), total: String(s.order.length), text: q.text, req: q.req, doc: q.doc,
+          isTwo: two, isMC: q.type === 'Multiple Choice', isText: !two && q.type !== 'Multiple Choice',
+          a: q.type === 'Pass or Fail' ? 'Pass' : 'True', b: q.type === 'Pass or Fail' ? 'Fail' : 'False' };
+      }),
+      noQs: qCount === 0,
+      sendOp: qCount === 0 ? '0.6' : '1',
+      sendTitle: qCount === 0 ? 'Add at least one question before sending' : (s.active ? 'Send a copy now' : 'Activate the survey to send it'),
+      sendOpen: !!s.sendOpen,
+      openSend: () => this.setState(this.state.active ? { sendOpen: true, sendList: [], sendEmail: '', sendErr: '' } : { actOpen: true }),
+      actOpen: !!s.actOpen,
+      subject: s.subject || 'Store',
+      setSubject: (e) => this.setState({ subject: e.target.value }),
+      subjEditable: !this.props.filled, subjLocked: !!this.props.filled,
+      audOpts: [['Technician', 'Shows on the visit or assignment in the Fexa app.'], ['Store manager', "Shows on the store manager's dashboard."], ['Any recipient', 'Anyone you send it to can fill it in.']].map(([label, hint]) => {
+        const aud = s.aud || ['Store manager'];
+        const on = aud.indexOf(label) >= 0;
+        return { label, hint, on, toggle: () => {
+          if (on && aud.length === 1) { this.setState({ audErr: true }); return; }
+          this.setState({ aud: on ? aud.filter((x) => x !== label) : aud.concat([label]), audErr: false });
+        } };
+      }),
+      audErr: !!s.audErr,
+      subjectHint: ({ Store: 'Each response is linked to a store record.', 'Work Order': 'Each response is linked to a work order.', Assignment: 'Each response is linked to an assignment.', Visit: 'Each response is linked to a visit. Technicians fill it in during the visit.', Asset: 'Each response is linked to an asset, so you can see its history on the asset page.' })[s.subject || 'Store'],
+      closeAct: () => this.setState({ actOpen: false }),
+      activateToSend: () => this.setState({ actOpen: false, active: true, sendOpen: true, sendList: [], sendEmail: '', sendErr: '', toastOn: true, toast: 'Survey activated' }),
+      closeSend: () => this.setState({ sendOpen: false }),
+      sendEmail: s.sendEmail || '',
+      setSendEmail: (e) => this.setState({ sendEmail: e.target.value, sendErr: '' }),
+      sendErr: s.sendErr || '', hasSendErr: !!s.sendErr,
+      sendLine: s.sendErr ? '2px solid #C62828' : '1px solid #E2E2E2',
+      sendList: (s.sendList || []).map((em) => ({ label: em, remove: () => this.setState({ sendList: this.state.sendList.filter((x) => x !== em) }) })),
+      addSendEmail: () => {
+        const v = (this.state.sendEmail || '').trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { this.setState({ sendErr: 'Enter a valid email address, e.g. name@company.com' }); return; }
+        this.setState({ sendList: (this.state.sendList || []).concat([v]), sendEmail: '', sendErr: '' });
+      },
+      doSend: () => {
+        const list = (this.state.sendList || []).slice();
+        const pending = (this.state.sendEmail || '').trim();
+        if (pending) { if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pending)) { this.setState({ sendErr: 'Enter a valid email address, e.g. name@company.com' }); return; } list.push(pending); }
+        if (!list.length) { this.setState({ sendErr: 'Add at least one recipient' }); return; }
+        this.setState({ sendOpen: false, toastOn: true, toast: 'Survey sent to ' + list.length + (list.length === 1 ? ' recipient' : ' recipients') });
+        clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toastOn: false }), 2600);
+      },
+      toastOn: !!s.toastOn, toast: s.toast || '',
+      createRule: () => {
+        const who = (this.state.recips || ['Store Managers']);
+        if (!who.length) { this.setState({ recipErr: 'Add at least one recipient' }); return; }
+        const whoText = who.length > 2 ? who[0] + ' +' + (who.length - 1) + ' more' : who.join(', ');
+        const r = this.state.panel === 'event'
+          ? { type: 'Event', name: 'After ' + (this.state.evWhen || 'Work order completed').toLowerCase(), detail: 'When: ' + (this.state.evWhen || 'Work order completed') + ' · max once per 30 days', recipients: whoText, next: 'On event' }
+          : { type: 'Schedule', name: 'Weekly store check-in', detail: 'Every Monday · 9:00 AM · for each store', recipients: whoText, next: this.state.active ? 'Mon, Nov 30' : 'Paused' };
+        const ei = this.state.editIdx;
+        if (ei !== undefined && ei !== null) {
+          const next = this.state.rules.slice(); next[ei] = Object.assign({}, next[ei], { type: r.type, next: r.next });
+          this.setState({ rules: next, panel: null, editIdx: null, toastOn: true, toast: 'Sending rule updated' }, () => { clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toastOn: false }), 2600); });
+        } else {
+          this.setState({ rules: this.state.rules.concat([r]), panel: null });
+        }
+      }
+    };
+  }
+  nav() {
+    const P = {
+      gauge: 'M4 17a8 8 0 1 1 16 0M12 17l4-6', robot: 'M6 9h12v10H6zM12 5v4M3 13v3M21 13v3',
+      wrench: 'M5 19l8-8M13 11a4 4 0 1 1 5-5l-3 1-1 3z', doc: 'M7 4h10v16H7zM10 9h4M10 13h4',
+      money: 'M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', clip: 'M7 5h10v15H7zM10 3h4v4h-4z',
+      person: 'M6 4h12v16H6zM12 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 17c.5-2 5.5-2 6 0', tag: 'M4 4h8l8 8-8 8-8-8zM8 8h.01',
+      building: 'M6 4h12v16H6zM10 8h.01M14 8h.01M10 12h.01M14 12h.01', cal: 'M4 6h16v14H4zM4 10h16M8 4v4M16 4v4',
+      check: 'M4 4h16v16H4zM8 12l3 3 5-6', chart: 'M4 20V4M4 20h16M7 15l4-4 3 3 5-6', mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+      share: 'M4 18c1-6 5-8 10-8V6l6 6-6 6v-4c-4 0-7 1-10 4z', upload: 'M12 16V6M8 10l4-4 4 4M5 18h14'
+    };
+    return [
+      ['Dashboard', 'gauge', 1], ['FexaAI Hub', 'robot', 0], ['Work Orders', 'wrench', 1], ['Projects', 'doc', 1],
+      ['Invoices', 'money', 1], ['Client Invoices', 'money', 1], ['Expenses', 'money', 1], ['Purchase Orders', 'money', 1],
+      ['Proposals', 'clip', 1], ['Client Quotes', 'clip', 1], ['Client Budgets', 'money', 1], ['Clients', 'person', 1],
+      ['Assets', 'tag', 1], ['Facilities', 'building', 1], ['Vendor Budgets', 'money', 1], ['Vendors', 'person', 1],
+      ['Technicians', 'person', 1], ['Dispatch Calendar', 'cal', 0], ['Preventative Maintenance', 'cal', 1],
+      ['Survey Templates', 'check', 1], ['Reports', 'chart', 1], ['Communication', 'mail', 1], ['Leave Feedback', 'share', 0],
+      ['My Tasks', 'clip', 1], ['Imports', 'upload', 1]
+    ].map((n) => ({ label: n[0], d: P[n[1]], more: !!n[2] }));
+  }
+}
+</script>
+</body>
+</html>

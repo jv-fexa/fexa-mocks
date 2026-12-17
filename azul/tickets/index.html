@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZUL tickets</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+<style>
+  :root { --navy: #073B56; --primary: #21B8BF; --primary-dark: #157F84; --primary-50: #E3F5F6; --text: #343434; --text-secondary: #5F6B72; --line: #E1E9ED; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Open Sans', sans-serif; background: #F4F6F6; color: var(--text); }
+  header { background: var(--navy); color: #fff; padding: 40px 24px 36px; }
+  .inner { max-width: 960px; margin: 0 auto; }
+  .mi { font-family: 'Material Icons Outlined'; font-weight: normal; font-style: normal; line-height: 1; display: inline-block; }
+  .back { display: inline-flex; align-items: center; gap: 4px; color: #BFD3DC; text-decoration: none; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+  .back:hover { color: #fff; } .back .mi { font-size: 16px; }
+  header h1 { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 28px; }
+  header p { margin-top: 6px; opacity: 0.85; font-size: 15px; }
+  main { padding: 28px 24px 48px; }
+  .list { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 18px; padding: 18px 22px; text-decoration: none; color: inherit; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row:hover { background: #F7FBFB; }
+  .key { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 14px; color: var(--primary-dark); background: var(--primary-50); padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .title { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 17px; }
+  .desc { font-size: 14px; color: var(--text-secondary); line-height: 1.45; }
+  .screens { font-size: 12px; color: var(--text-secondary); }
+  .chip { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px; white-space: nowrap; }
+  .chip.full { background: #EDF7EE; color: #2E7D32; } .chip.partial { background: #FFF4E0; color: #9A5B00; }
+  .arrow { color: var(--primary-dark); font-size: 22px; }
+  .note { margin-top: 16px; font-size: 13px; color: var(--text-secondary); }
+  @media (max-width: 640px) { .row { flex-wrap: wrap; } .main { flex-basis: 100%; order: 3; } .arrow { display: none; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <a class="back" href="../../"><span class="mi" aria-hidden="true">arrow_back</span> All Fexa mockups</a>
+      <h1>AZUL tickets</h1>
+      <p>Working prototypes by Jira ticket. Click a ticket to open its prototype.</p>
+    </div>
+  </header>
+  <main class="inner">
+    <div class="list">
+      <a class="row" href="AZUL-224/">
+        <span class="key">AZUL-224</span>
+        <span class="main"><span class="title">Survey Responses tab on the work order</span><span class="desc">View, Status and Fails columns on a work order&#x27;s survey responses (AZUL-309, 310, 332).</span><span class="screens">Survey Responses tab</span></span>
+        <span class="chip full">Full design</span>
+        <span class="mi arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a class="row" href="AZUL-225/">
+        <span class="key">AZUL-225</span>
+        <span class="main"><span class="title">Cross-response analysis</span><span class="desc">Results dashboard for a survey template across all its responses.</span><span class="screens">Results dashboard</span></span>
+        <span class="chip full">Full design</span>
+        <span class="mi arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a class="row" href="AZUL-354/">
+        <span class="key">AZUL-354</span>
+        <span class="main"><span class="title">Plain-language sending rules (engineering v1)</span><span class="desc">Sending rules built from a library of named Sending Events, with conditions.</span><span class="screens">Sending rules prototype</span></span>
+        <span class="chip full">Full design</span>
+        <span class="mi arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a class="row" href="AZUL-362/">
+        <span class="key">AZUL-362</span>
+        <span class="main"><span class="title">Show uploads in a response&#x27;s details</span><span class="desc">File and photo answers in the response panel.</span><span class="screens">Response panel: file answer · Response panel from Results</span></span>
+        <span class="chip partial">Partial design</span>
+        <span class="mi arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a class="row" href="AZUL-382/">
+        <span class="key">AZUL-382</span>
+        <span class="main"><span class="title">Show which questions create a work order</span><span class="desc">A Pass/Fail question can create a work order when it fails.</span><span class="screens">New question: Pass or Fail · Survey template</span></span>
+        <span class="chip full">Full design</span>
+        <span class="mi arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a class="row" href="AZUL-383/">
+        <span class="key">AZUL-383</span>
+        <span class="main"><span class="title">Link the failed answer and its work order</span><span class="desc">Failed answers and their comments in the response panel.</span><span class="screens">Response panel: failed answers</span></span>
+        <span class="chip partial">Partial design</span>
+        <span class="mi arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a class="row" href="AZUL-390/">
+        <span class="key">AZUL-390</span>
+        <span class="main"><span class="title">Choose which checklists can be completed in Fexa web</span><span class="desc">The &quot;In Fexa&quot; delivery option on a sending rule.</span><span class="screens">Sending rule panel</span></span>
+        <span class="chip partial">Partial design</span>
+        <span class="mi arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a class="row" href="AZUL-391/">
+        <span class="key">AZUL-391</span>
+        <span class="main"><span class="title">Complete a due checklist in Fexa web</span><span class="desc">A facilities manager completes a due checklist on the work order: save a draft, submit, see errors.</span><span class="screens">Complete a due checklist</span></span>
+        <span class="chip full">Full design</span>
+        <span class="mi arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a class="row" href="AZUL-392/">
+        <span class="key">AZUL-392</span>
+        <span class="main"><span class="title">See a draft someone else started</span><span class="desc">Answers saved so far on a checklist that isn&#x27;t submitted.</span><span class="screens">Draft answers</span></span>
+        <span class="chip partial">Partial design</span>
+        <span class="mi arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a class="row" href="AZUL-394/">
+        <span class="key">AZUL-394</span>
+        <span class="main"><span class="title">Attach files when completing a checklist</span><span class="desc">Photo or file question rules: allowed types, number of files, max size.</span><span class="screens">Photo or file question</span></span>
+        <span class="chip partial">Partial design</span>
+        <span class="mi arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+    <p class="note">Only tickets with a design are listed. Partial design means the prototype shows part of what the ticket asks for. Sample data throughout.</p>
+  </main>
+</body>
+</html>

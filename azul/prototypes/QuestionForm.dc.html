@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New survey question — Pass or Fail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#21B8BF;text-decoration:none}a:hover{color:#89C826}
+button,input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: {{rootW}}; height: {{rootH}}; box-sizing: border-box; background: {{rootBg}}; font-family: Roboto, Arial, sans-serif; font-size: 13px; color: #111111; display: flex; align-items: center; justify-content: center;">
+  <div role="dialog" aria-label="New question" style="width: 1060px; height: 800px; background: #FFFFFF; border-radius: 0; box-shadow: 0 11px 15px -7px rgba(0,0,0,0.2), 0 24px 38px 3px rgba(0,0,0,0.14), 0 9px 46px 8px rgba(0,0,0,0.12); display: flex; flex-direction: column; overflow: hidden;">
+    <div style="height: 56px; flex-shrink: 0; box-sizing: border-box; padding: 0 8px 0 22px; background: #F6F6F6; display: flex; align-items: center; justify-content: space-between;">
+      <span style="font-size: 18px; font-weight: 600; color: #111111;">New question</span>
+      <button type="button" aria-label="Close" onClick="{{close}}" style="width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#343434" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+    </div>
+    <div style="flex-grow: 1; min-height: 0; display: flex;">
+      <div style="flex: 1 1 0; min-width: 0; overflow-y: auto; padding: 22px; display: flex; flex-direction: column; gap: 22px;">
+        <label style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 12px; color: #5F5F5F;">Question *</span>
+          <textarea rows="2" value="{{qText}}" onChange="{{setQ}}" style="resize: none; border: 0; border-bottom: 1px solid #E2E2E2; border-radius: 0; padding: 4px 0; font-size: 13px; color: #111111;"></textarea>
+        </label>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-size: 12px; color: #5F5F5F;">Answer type *</span>
+          <div role="radiogroup" aria-label="Answer type" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
+            <sc-for list="{{types}}" as="t" hint-placeholder-count="8">
+              <button type="button" role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}" style="position: relative; min-height: 64px; box-sizing: border-box; padding: 10px; border-radius: 6px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px; border: {{t.border}}; background: {{t.bg}};">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#21B8BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+                <span style="font-size: 13px; font-weight: 500; color: #111111;">{{t.label}}</span>
+                <sc-if value="{{t.isNew}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 8px; right: 8px; padding: 1px 6px; border-radius: 8px; background: #E5F2DC; color: #2F5E0B; font-size: 11px; font-weight: 600;">NEW</span></sc-if>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
+        <sc-if value="{{isPF}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 1px solid #E2E2E2; border-radius: 4px; background: #FAFBFC;">
+            <span style="font-size: 14px; font-weight: 500;">Pass or Fail settings</span>
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+              <div style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 14px;">Ask for a comment when it fails</span><span style="font-size: 12px; color: #5F5F5F;">Respondents must explain a Fail before they can submit.</span></div>
+              <button type="button" aria-label="Ask for a comment when it fails" aria-pressed="{{tg.failComment.on}}" onClick="{{tg.failComment.click}}" style="position: relative; flex-shrink: 0; width: 44px; height: 24px; border: 0; background: transparent; padding: 0; cursor: pointer;"><span style="position: absolute; left: 4px; top: 7px; width: 36px; height: 10px; border-radius: 5px; background: {{tg.failComment.track}};"></span><span style="position: absolute; top: 3px; left: {{tg.failComment.left}}; width: 18px; height: 18px; border-radius: 50%; background: {{tg.failComment.knob}}; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span></button>
+            </div>
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+              <div style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 14px;">Ask for a photo when it fails</span><span style="font-size: 12px; color: #5F5F5F;">Useful for inspections, e.g. a photo of the damage.</span></div>
+              <button type="button" aria-label="Ask for a photo when it fails" aria-pressed="{{tg.failPhoto.on}}" onClick="{{tg.failPhoto.click}}" style="position: relative; flex-shrink: 0; width: 44px; height: 24px; border: 0; background: transparent; padding: 0; cursor: pointer;"><span style="position: absolute; left: 4px; top: 7px; width: 36px; height: 10px; border-radius: 5px; background: {{tg.failPhoto.track}};"></span><span style="position: absolute; top: 3px; left: {{tg.failPhoto.left}}; width: 18px; height: 18px; border-radius: 50%; background: {{tg.failPhoto.knob}}; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span></button>
+            </div>
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+              <div style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 14px;">Create a work order when it fails</span><span style="font-size: 12px; color: #5F5F5F;">A Fail answer opens a new work order for the same location.</span></div>
+              <button type="button" aria-label="Create a work order when it fails" aria-pressed="{{tg.failWo.on}}" onClick="{{tg.failWo.click}}" style="position: relative; flex-shrink: 0; width: 44px; height: 24px; border: 0; background: transparent; padding: 0; cursor: pointer;"><span style="position: absolute; left: 4px; top: 7px; width: 36px; height: 10px; border-radius: 5px; background: {{tg.failWo.track}};"></span><span style="position: absolute; top: 3px; left: {{tg.failWo.left}}; width: 18px; height: 18px; border-radius: 50%; background: {{tg.failWo.knob}}; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span></button>
+            </div>
+            <sc-if value="{{tg.failWo.on}}" hint-placeholder-val="{{ true }}"><label style="display: flex; flex-direction: column; gap: 4px; width: 240px;"><span style="font-size: 12px; color: #5F5F5F;">Work order class *</span><select value="{{woClass}}" onChange="{{setWoClass}}" style="height: 34px; border: 0; border-bottom: 1px solid #A8B0B5; border-radius: 0; background: transparent; font-family: inherit; font-size: 14px; color: #111111;"><option value="Reactive">Reactive</option><option value="Corrective">Corrective</option><option value="Preventative Maintenance">Preventative Maintenance</option></select></label></sc-if>
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #4A4A4A;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#21B8BF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 15l4-4 3 3 5-6"></path></svg>Counts toward the pass rate on the Results dashboard.</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isChoice}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid #E2E2E2; border-radius: 4px; background: #FAFBFC;">
+            <span style="font-size: 14px; font-weight: 500;">Options</span>
+            <div style="display: flex; align-items: center; gap: 8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#8A8F93" aria-hidden="true"><circle cx="9" cy="7" r="1.6"></circle><circle cx="15" cy="7" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="17" r="1.6"></circle><circle cx="15" cy="17" r="1.6"></circle></svg><span style="flex-grow: 1; border-bottom: 1px solid #C9CED1; padding-bottom: 4px; font-size: 14px;">Excellent</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#8A8F93" aria-hidden="true"><circle cx="9" cy="7" r="1.6"></circle><circle cx="15" cy="7" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="17" r="1.6"></circle><circle cx="15" cy="17" r="1.6"></circle></svg><span style="flex-grow: 1; border-bottom: 1px solid #C9CED1; padding-bottom: 4px; font-size: 14px;">Good</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#8A8F93" aria-hidden="true"><circle cx="9" cy="7" r="1.6"></circle><circle cx="15" cy="7" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="17" r="1.6"></circle><circle cx="15" cy="17" r="1.6"></circle></svg><span style="flex-grow: 1; border-bottom: 1px solid #C9CED1; padding-bottom: 4px; font-size: 14px;">Fair</span></div>
+            <button type="button" style="align-self: flex-start; height: 32px; padding: 0 12px; border: 0; border-radius: 2px; background: transparent; text-transform: uppercase; color: #343434; font-size: 13px; cursor: pointer;">+ Add option</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isOther}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 14px 16px; border: 1px solid #E2E2E2; border-radius: 4px; background: #FAFBFC; color: #4A4A4A;">{{otherNote}}</div>
+        </sc-if>
+        <sc-if value="{{pvFile}}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; padding: 16px; border: 1px solid #E2E2E2; border-radius: 4px; background: #FAFBFC;">
+            <label style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #5F5F5F;">Allowed file types</span><select value="{{fTypes}}" onChange="{{setFTypes}}" style="height: 34px; border: 0; border-bottom: 1px solid #A8B0B5; border-radius: 0; background: transparent; font-family: inherit; font-size: 14px; color: #111111;"><option value="all">All file types</option><option value="photos">Photos only (JPG, PNG, HEIC)</option><option value="docs">Documents only (PDF, Word, Excel)</option><option value="photosdocs">Photos and documents</option></select></label>
+            <label style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #5F5F5F;">Number of files</span><select value="{{fCount}}" onChange="{{setFCount}}" style="height: 34px; border: 0; border-bottom: 1px solid #A8B0B5; border-radius: 0; background: transparent; font-family: inherit; font-size: 14px; color: #111111;"><option value="1">1 file</option><option value="3">Up to 3 files</option><option value="5">Up to 5 files</option><option value="10">Up to 10 files</option><option value="0">No limit</option></select></label>
+            <label style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #5F5F5F;">Max size per file</span><div style="display: flex; align-items: center; gap: 6px;"><input type="number" min="1" value="{{fSize}}" onChange="{{setFSize}}" aria-label="Max size per file in MB" style="width: 90px; height: 34px; border: 0; border-bottom: 1px solid #A8B0B5; border-radius: 0; background: transparent; font-family: inherit; font-size: 14px; color: #111111; padding: 0;"><span style="font-size: 14px; color: #5F5F5F;">MB</span></div></label>
+          </div>
+        </sc-if>
+
+        <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 4px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+            <div style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 14px;">Required</span><span style="font-size: 12px; color: #5F5F5F;">The survey can't be submitted without an answer.</span></div>
+            <button type="button" aria-label="Required" aria-pressed="{{tg.required.on}}" onClick="{{tg.required.click}}" style="position: relative; flex-shrink: 0; width: 44px; height: 24px; border: 0; background: transparent; padding: 0; cursor: pointer;"><span style="position: absolute; left: 4px; top: 7px; width: 36px; height: 10px; border-radius: 5px; background: {{tg.required.track}};"></span><span style="position: absolute; top: 3px; left: {{tg.required.left}}; width: 18px; height: 18px; border-radius: 50%; background: {{tg.required.knob}}; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span></button>
+          </div>
+          <sc-if value="{{notFile}}" hint-placeholder-val="{{ true }}">          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+            <div style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 14px;">Allow photos or files</span><span style="font-size: 12px; color: #5F5F5F;">Respondents can attach files to any answer.</span></div>
+            <button type="button" aria-label="Allow photos or files" aria-pressed="{{tg.files.on}}" onClick="{{tg.files.click}}" style="position: relative; flex-shrink: 0; width: 44px; height: 24px; border: 0; background: transparent; padding: 0; cursor: pointer;"><span style="position: absolute; left: 4px; top: 7px; width: 36px; height: 10px; border-radius: 5px; background: {{tg.files.track}};"></span><span style="position: absolute; top: 3px; left: {{tg.files.left}}; width: 18px; height: 18px; border-radius: 50%; background: {{tg.files.knob}}; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></span></button>
+          </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <div style="flex: 0 0 360px; box-sizing: border-box; padding: 22px; background: #F6F6F6; border-left: 1px solid #E1E6E8; display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #111111;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>Preview</span>
+          <span style="font-size: 12px; color: #4A4A4A; line-height: 17px;">How this question will look in the survey people fill in. It updates as you edit on the left.</span>
+        </div>
+        <div style="background: #FFFFFF; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.15); padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 12px; color: #5F5F5F;">Question {{qNum}}</span>
+          <span style="font-size: 15px; font-weight: 500; line-height: 20px;">{{qShown}}{{reqMark}}</span>
+          <sc-if value="{{isPF}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+                <button type="button" aria-pressed="{{passOn}}" onClick="{{pickPass}}" style="height: 44px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; border: {{pv.passBorder}}; background: {{pv.passBg}}; color: {{pv.passC}};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Pass</button>
+                <button type="button" aria-pressed="{{failOn}}" onClick="{{pickFail}}" style="height: 44px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; border: {{pv.failBorder}}; background: {{pv.failBg}}; color: {{pv.failC}};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Fail</button>
+              </div>
+              <sc-if value="{{showFailComment}}" hint-placeholder-val="{{ true }}">
+                <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; color: #8A3A16; font-weight: 500;">What failed? (required)</span><textarea rows="3" placeholder="Describe what needs attention" style="resize: none; border: 1px solid #B4532A; border-radius: 4px; padding: 8px 10px; font-size: 13px;"></textarea></label>
+              </sc-if>
+              <sc-if value="{{showFailPhoto}}" hint-placeholder-val="{{ false }}">
+                <button type="button" style="height: 40px; border: 1px dashed #8A8F93; border-radius: 6px; background: #FFFFFF; font-size: 13px; color: #343434; cursor: pointer;">Add a photo (required)</button>
+              </sc-if>
+            </div>
+          </sc-if>
+          <sc-if value="{{pvTF}}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;"><button type="button" style="height: 44px; border: 1px solid #C9CED1; border-radius: 6px; background: #FFFFFF; font-size: 14px; cursor: pointer;">True</button><button type="button" style="height: 44px; border: 1px solid #C9CED1; border-radius: 6px; background: #FFFFFF; font-size: 14px; cursor: pointer;">False</button></div>
+          </sc-if>
+          <sc-if value="{{pvMC}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;"><label style="display: flex; align-items: center; gap: 10px;"><input type="radio" name="pvmc">Excellent</label><label style="display: flex; align-items: center; gap: 10px;"><input type="radio" name="pvmc">Good</label><label style="display: flex; align-items: center; gap: 10px;"><input type="radio" name="pvmc">Fair</label></div>
+          </sc-if>
+          <sc-if value="{{pvMS}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;"><span style="font-size: 12px; color: #5F5F5F;">Pick all that apply</span><label style="display: flex; align-items: center; gap: 10px;"><input type="checkbox">Excellent</label><label style="display: flex; align-items: center; gap: 10px;"><input type="checkbox">Good</label><label style="display: flex; align-items: center; gap: 10px;"><input type="checkbox">Fair</label></div>
+          </sc-if>
+          <sc-if value="{{pvNum}}" hint-placeholder-val="{{ false }}">
+            <input type="number" aria-label="Answer" placeholder="Enter a number" style="height: 40px; border: 1px solid #A8B0B5; border-radius: 4px; padding: 0 10px; font-size: 14px;">
+          </sc-if>
+          <sc-if value="{{pvDate}}" hint-placeholder-val="{{ false }}">
+            <input type="date" aria-label="Answer" style="height: 40px; border: 1px solid #A8B0B5; border-radius: 4px; padding: 0 10px; font-size: 14px;">
+          </sc-if>
+          <sc-if value="{{pvText}}" hint-placeholder-val="{{ false }}">
+            <textarea rows="3" aria-label="Answer" placeholder="Type your answer" style="resize: vertical; border: 1px solid #A8B0B5; border-radius: 4px; padding: 8px 10px; font-family: inherit; font-size: 14px;"></textarea>
+          </sc-if>
+          <sc-if value="{{pvFile}}" hint-placeholder-val="{{ false }}">
+            <button type="button" style="height: 88px; border: 1px dashed #8A8F93; border-radius: 6px; background: #FFFFFF; font-family: inherit; font-size: 13px; color: #343434; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5F5F5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Take a photo or upload a file</button>
+            <span style="font-size: 12px; color: #5F5F5F;">{{fHint}}</span>
+          </sc-if>
+          <sc-if value="{{showFiles}}" hint-placeholder-val="{{ false }}">
+            <button type="button" style="height: 36px; border: 1px dashed #8A8F93; border-radius: 6px; background: #FFFFFF; font-size: 13px; color: #343434; cursor: pointer;">Attach a photo or file (optional)</button>
+          </sc-if>
+        </div>
+        <sc-if value="{{isPF}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; background: #E3F1F3; border-radius: 6px; font-size: 12px; line-height: 17px; color: #0B4F57;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B4F57" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg><span>Try it: click Pass or Fail in the preview. With the comment setting on, choosing Fail shows the required comment box.</span></div></sc-if>
+      </div>
+    </div>
+    <div style="flex-shrink: 0; padding: 12px 22px; border-top: 1px solid #E1E6E8; display: flex; justify-content: flex-end; gap: 8px;">
+      <button type="button" onClick="{{close}}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 2px; background: transparent; text-transform: uppercase; color: #343434; font-size: 13px; font-weight: 500; cursor: pointer;">Cancel</button>
+      <button type="button" style="height: 36px; padding: 0 16px; border: 0; border-radius: 2px; background: transparent; text-transform: uppercase; color: #343434; font-size: 13px; font-weight: 500; cursor: pointer;">Save and add another</button>
+      <button type="button" onClick="{{close}}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 2px; background: #21B8BF; color: #FFFFFF; font-size: 14px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Save question</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"embedded":{"editor":null,"default":false},"onClose":{"editor":null},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { qText: 'Technician left the work area clean', type: 'pf', answer: 'fail', tg: { failComment: true, failPhoto: false, failWo: true, required: true, files: false }, woClass: 'Reactive' };
+  }
+  renderVals() {
+    const s = this.state;
+    const defs = [
+      ['pf', 'Pass or Fail', 'M4 12l4 4 6-8M14 8l6 8M20 8l-6 8', true],
+      ['tf', 'True or False', 'M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18', false],
+      ['mc', 'Multiple choice', 'M5 7h.01M9 7h10M5 12h.01M9 12h10M5 17h.01M9 17h10', false],
+      ['ms', 'Multiple select', 'M4 5h4v4H4zM4 15h4v4H4zM11 7h9M11 17h9', false],
+      ['num', 'Number', 'M9 4L7 20M17 4l-2 16M4 9h16M3 15h16', false],
+      ['date', 'Date', 'M4 6h16v14H4zM4 10h16M8 4v4M16 4v4', false],
+      ['text', 'Text', 'M4 6h16M4 10h16M4 14h16M4 18h10', false],
+      ['file', 'Photo or file', 'M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7', true]
+    ];
+    const types = defs.map((d) => ({
+      label: d[1], icon: d[2], isNew: d[3], on: s.type === d[0],
+      border: s.type === d[0] ? '2px solid #89C826' : '1px solid #E2E2E2',
+      bg: s.type === d[0] ? '#F1F9E4' : '#FFFFFF',
+      pick: () => this.setState({ type: d[0] })
+    }));
+    const tg = {};
+    Object.keys(s.tg).forEach((k) => {
+      const on = s.tg[k];
+      tg[k] = { on, track: on ? 'rgba(33,184,191,0.5)' : 'rgba(0,0,0,0.26)', knob: on ? '#21B8BF' : '#FAFAFA', left: on ? '22px' : '2px',
+        click: () => this.setState((st) => ({ tg: Object.assign({}, st.tg, { [k]: !st.tg[k] }) })) };
+    });
+    const isPF = s.type === 'pf';
+    const fail = s.answer === 'fail';
+    const notes = {
+      tf: 'Respondents pick True or False.', num: 'Optional: set a lowest and highest allowed number.',
+      date: 'Respondents pick a date.', text: 'Respondents type their answer. The box grows as they write, so it works for a few words or a few paragraphs.', file: 'Respondents upload one or more photos or files, e.g. a photo of the finished work.'
+    };
+    const emb = !!this.props.embedded;
+    return {
+      rootW: emb ? '1060px' : '1280px', rootH: emb ? '800px' : '900px', rootBg: emb ? 'transparent' : '#5E6A70',
+      close: () => { if (typeof this.props.onClose === 'function') this.props.onClose(); },
+      qText: s.qText, setQ: (e) => this.setState({ qText: e.target.value }),
+      qShown: s.qText.trim() || 'Your question appears here', qNum: '4 of 5',
+      woClass: s.woClass || 'Reactive', setWoClass: (e) => this.setState({ woClass: e.target.value }),
+      fTypes: s.fTypes || 'all', setFTypes: (e) => this.setState({ fTypes: e.target.value }),
+      fCount: s.fCount || '3', setFCount: (e) => this.setState({ fCount: e.target.value }),
+      fSize: s.fSize || '10', setFSize: (e) => this.setState({ fSize: e.target.value }),
+      fHint: ({ all: 'Any file type', photos: 'JPG, PNG or HEIC', docs: 'PDF, Word or Excel', photosdocs: 'Photos, PDF, Word or Excel' })[s.fTypes || 'all'] + ' · ' + ((s.fCount || '3') === '0' ? 'no limit' : ((s.fCount || '3') === '1' ? '1 file' : 'up to ' + (s.fCount || '3') + ' files')) + ' · ' + (s.fSize || '10') + ' MB each',
+      pvTF: s.type === 'tf', pvMC: s.type === 'mc', pvMS: s.type === 'ms', pvNum: s.type === 'num', pvDate: s.type === 'date', pvText: s.type === 'text', pvFile: s.type === 'file',
+      showFiles: s.tg.files && s.type !== 'file', notFile: s.type !== 'file',
+      types, tg, isPF, notPF: !isPF,
+      isChoice: s.type === 'mc' || s.type === 'ms',
+      isOther: ['tf', 'num', 'date', 'text', 'file'].indexOf(s.type) >= 0,
+      otherNote: notes[s.type] || '',
+      previewNote: 'Preview for this answer type',
+      reqMark: s.tg.required ? ' *' : '',
+      passOn: !fail, failOn: fail,
+      pickPass: () => this.setState({ answer: 'pass' }),
+      pickFail: () => this.setState({ answer: 'fail' }),
+      pv: {
+        passBorder: !fail ? '2px solid #3F7A0F' : '1px solid #C9CED1', passBg: !fail ? '#EEF6E6' : '#FFFFFF', passC: !fail ? '#2F5E0B' : '#343434',
+        failBorder: fail ? '2px solid #B4532A' : '1px solid #C9CED1', failBg: fail ? '#FBEDE6' : '#FFFFFF', failC: fail ? '#8A3A16' : '#343434'
+      },
+      showFailComment: fail && s.tg.failComment,
+      showFailPhoto: fail && s.tg.failPhoto
+    };
+  }
+}
+</script>
+</body>
+</html>
