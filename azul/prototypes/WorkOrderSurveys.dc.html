@@ -134,6 +134,21 @@ button{font-family:inherit}
               </sc-if>
             </sc-if>
             <sc-if value="{{an.isFile}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; padding: 0 0 5px; border-bottom: 1px solid #DDE3E6;"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #78909C; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;"><path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"></path></svg><span style="flex: 1; min-width: 0; font-size: 13px; color: #343434; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{an.a}}</span><button type="button" style="border: 0; background: transparent; padding: 0 2px; color: #21B8BF; font-family: inherit; font-size: 13px; font-weight: 600; text-transform: uppercase; cursor: pointer;">Open</button></div></sc-if>
+            <sc-if value="{{an.isImg}}" hint-placeholder-val="{{ false }}">
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+                <sc-for list="{{an.imgs}}" as="im" hint-placeholder-count="2">
+                  <div style="border: 1px solid #E0E0E0; background: #FFFFFF; display: flex; flex-direction: column; min-width: 0;">
+                    <div style="height: 32px; box-sizing: border-box; padding: 0 6px 0 8px; display: flex; align-items: center; gap: 4px;">
+                      <span title="{{im.name}}" style="flex: 1; min-width: 0; font-size: 12px; font-weight: 600; color: #212121; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{im.name}}</span>
+                      <button type="button" aria-label="Copy link to {{im.name}}" title="Copy link" onClick="{{im.copy}}" style="width: 22px; height: 22px; border: 0; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#37474F" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"></path></svg></button>
+                      <button type="button" aria-label="Open {{im.name}} in a new tab" title="Open in a new tab" onClick="{{im.open}}" style="width: 22px; height: 22px; border: 0; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#37474F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></button>
+                      <button type="button" aria-label="Expand {{im.name}}" title="Expand" onClick="{{im.expand}}" style="width: 22px; height: 22px; border: 0; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#37474F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path></svg></button>
+                    </div>
+                    <button type="button" aria-label="View {{im.name}}" onClick="{{im.expand}}" style="display: block; height: 130px; border: 0; padding: 0; cursor: zoom-in; background-color: #ECEFF1; background-image: url('{{im.src}}'); background-size: cover; background-position: center;"></button>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
             <sc-if value="{{an.isPlain}}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; line-height: 17px; min-height: 17px; color: #343434; padding: 0 0 5px; border-bottom: 1px solid #DDE3E6; white-space: pre-wrap;">{{an.a}}</div></sc-if>
           </div>
         </sc-for>
@@ -144,11 +159,40 @@ button{font-family:inherit}
     </aside>
   </sc-if>
 
+  <sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="{{lb.name}}" style="position: absolute; inset: 0; z-index: 10; background: rgba(0,0,0,0.85); display: flex; flex-direction: column;">
+      <div style="height: 52px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 16px; color: #FFFFFF;">
+        <span style="font-size: 14px; font-weight: 500;">{{lb.name}}</span>
+        <span style="font-size: 12px; color: #B0BEC5;">{{lb.meta}}</span>
+        <span style="flex: 1;"></span>
+        <button type="button" aria-label="Previous photo" onClick="{{lb.prev}}" style="width: 36px; height: 36px; border: 0; background: transparent; cursor: pointer; color: #FFFFFF; font-size: 22px;">&#8249;</button>
+        <span style="font-size: 13px; color: #CFD8DC;">{{lb.pos}}</span>
+        <button type="button" aria-label="Next photo" onClick="{{lb.next}}" style="width: 36px; height: 36px; border: 0; background: transparent; cursor: pointer; color: #FFFFFF; font-size: 22px;">&#8250;</button>
+        <button type="button" aria-label="Close" onClick="{{lb.close}}" style="width: 36px; height: 36px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+      </div>
+      <div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 24px 24px;">
+        <img alt="{{lb.name}}" src="{{lb.src}}" style="max-width: 100%; max-height: 100%; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 11; padding: 10px 16px; border-radius: 3px; background: #323232; color: #FFFFFF; font-size: 13px;">{{toast}}</div>
+  </sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"canEditSurveys":{"editor":"boolean","default":true,"section":"Prototype","label":"User can edit surveys"},"$preview":{"width":1280,"height":1170}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { open: null }; }
+  constructor(props) { super(props); this.state = { open: null, lb: null, toast: '' }; }
+  photo(kind) {
+    const stripes = Array.from({ length: 9 }, (_, i) => '<rect x="' + (60 + i * 40) + '" y="' + (kind === 'close' ? 40 : 90) + '" width="20" height="' + (kind === 'close' ? 150 : 70) + '" fill="#1E6FA8"/>').join('');
+    const svg = kind === 'close'
+      ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320"><rect width="480" height="320" fill="#F3F1EA"/><rect x="60" y="40" width="360" height="150" fill="#FFFFFF"/>' + stripes + '<path d="M60 190h360l-20 40H80z" fill="#16557F"/><rect x="0" y="250" width="480" height="70" fill="#9EA3A8"/></svg>'
+      : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320"><rect width="480" height="320" fill="#BFDDF2"/><rect x="' + (kind === 'left' ? 20 : 40) + '" y="60" width="' + (kind === 'left' ? 360 : 400) + '" height="200" fill="#D9CDB8"/><rect x="60" y="90" width="360" height="70" fill="#FFFFFF"/>' + stripes + '<path d="M60 160h360l-18 26H78z" fill="#16557F"/><rect x="190" y="190" width="100" height="70" fill="#4E5A63"/><rect x="80" y="196" width="80" height="50" fill="#8FB8D6"/><rect x="320" y="196" width="80" height="50" fill="#8FB8D6"/><rect x="0" y="260" width="480" height="60" fill="#8D9296"/></svg>';
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+  flash(t) { this.setState({ toast: t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
   data() {
     return [
       { template: 'Work Satisfaction', who: 'Cheryl Peterson', about: 'Work Order # 124', by: 'cheryl.peterson@walmart.com', status: 'Completed', stBg: '#2E7D32', fails: 2, sent: '11/20/2026', done: '11/21/2026',
@@ -168,7 +212,8 @@ class Component extends DCLogic {
           { type: 'Pass or Fail', q: 'Fabric has no tears or fraying', a: 'pass', pf: true },
           { type: 'Pass or Fail', q: 'Lighting under the awning works', a: 'na', pf: true },
           { type: 'Number', q: 'Number of awning sections cleaned', a: '4' },
-          { type: 'File', q: 'Photo of the finished awning', a: 'awning_after_0737.jpg', file: true },
+          { type: 'Photo', q: 'Photos of the finished awning', imgs: [['awning_after_front_0737.jpg', 'front'], ['awning_after_left_0737.jpg', 'left'], ['awning_after_close_0737.jpg', 'close']] },
+          { type: 'File', q: 'Cleaning report', a: 'awning_report_0737.pdf', file: true },
           { type: 'Long text', q: 'Notes', a: 'No issues found.' }
         ] },
       { template: 'Site Safety Walk', who: 'Marcus Lee (Technician)', about: 'Assignment # 737', by: 'Submitted via email', status: 'Completed', stBg: '#2E7D32', fails: 1, sent: '11/20/2026', done: '11/21/2026',
@@ -217,7 +262,10 @@ class Component extends DCLogic {
       failC: o.fails ? '#E24B4A' : '#2E7D32',
       answers: o.answers.map((an, n) => ({
         n: String(n + 1), type: an.type, q: an.q, a: an.a,
-        isPF: !!an.pf, isFile: !!an.file, isPlain: !an.pf && !an.file,
+        isPF: !!an.pf, isFile: !!an.file, isImg: !!an.imgs, isPlain: !an.pf && !an.file && !an.imgs,
+        imgs: (an.imgs || []).map(([name, kind], k) => ({ name, src: this.photo(kind),
+          copy: () => this.flash('Link copied'), open: () => this.flash('Opens ' + name + ' in a new tab'),
+          expand: () => this.setState({ lb: { n, k } }) })),
         opts: [['pass', 'PASS'], ['fail', 'FAIL'], ['na', 'N/A']].map(([v, label]) => {
           const on = an.a === v, f = v === 'fail';
           return { label, w: on ? '500' : '400',
@@ -256,7 +304,18 @@ class Component extends DCLogic {
       canEdit, noEdit: !canEdit,
       nav, sections, rows, d,
       detailOpen: s.open !== null && s.open !== undefined,
-      closeDetail: () => this.setState({ open: null })
+      toast: s.toast,
+      lbOpen: !!(s.lb && o && o.answers[s.lb.n] && o.answers[s.lb.n].imgs),
+      lb: (() => {
+        const L = s.lb && o && o.answers[s.lb.n] && o.answers[s.lb.n].imgs;
+        if (!L) return { name: '', meta: '', pos: '', src: '', prev: () => {}, next: () => {}, close: () => {} };
+        const k = s.lb.k, cur = L[k];
+        return { name: cur[0], meta: o.template + ' · ' + o.answers[s.lb.n].q, pos: (k + 1) + ' of ' + L.length, src: this.photo(cur[1]),
+          prev: () => this.setState({ lb: { n: s.lb.n, k: (k + L.length - 1) % L.length } }),
+          next: () => this.setState({ lb: { n: s.lb.n, k: (k + 1) % L.length } }),
+          close: () => this.setState({ lb: null }) };
+      })(),
+      closeDetail: () => this.setState({ open: null, lb: null })
     };
   }
 }
